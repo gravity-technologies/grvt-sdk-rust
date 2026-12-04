@@ -8929,6 +8929,16 @@
           "json_type": "RfqCounterpartyType",
           "optional": true,
           "description": "The type of counterparty this fill was matched against (maker quote / resting order / forced-exit netting). Only set for RFQ venue fills; unset otherwise"
+        },
+        {
+          "name": "fill_type",
+          "lite": "ft",
+          "type": "FillType",
+          "kind": "enum",
+          "json_type": "FillType",
+          "optional": true,
+          "description": "The kind of fill: a normal trade, a liquidation, or a settlement against GRVT",
+          "example": "TRADE"
         }
       ]
     },
@@ -14236,6 +14246,47 @@
           "name": "SUNDAY",
           "value": 7,
           "description": "Sunday"
+        }
+      ]
+    },
+    {
+      "name": "FillType",
+      "description": "What kind of fill this is.",
+      "values": [
+        {
+          "name": "UNSPECIFIED",
+          "value": 0,
+          "description": "Fills that predate this field. Use `is_liquidation` for those"
+        },
+        {
+          "name": "TRADE",
+          "value": 1,
+          "description": "A normal trade. Also covers derisk fills and the counterparty of a liquidation"
+        },
+        {
+          "name": "LIQUIDATION",
+          "value": 2,
+          "description": "The account was liquidated. Set on the liquidated account's fills only"
+        },
+        {
+          "name": "POSITION_DUST_SETTLEMENT",
+          "value": 3,
+          "description": "A dust position closed against GRVT on a live instrument"
+        },
+        {
+          "name": "DELISTING_SETTLEMENT",
+          "value": 4,
+          "description": "A position closed against GRVT on a delisted instrument"
+        },
+        {
+          "name": "SPOT_DUST_SETTLEMENT",
+          "value": 5,
+          "description": "Dust spot balances converted against GRVT"
+        },
+        {
+          "name": "REPAYMENT_SETTLEMENT",
+          "value": 6,
+          "description": "A spot conversion that repays a borrowed balance, manual or automatic, including the auto-exchange of an account under maintenance margin"
         }
       ]
     },

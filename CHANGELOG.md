@@ -10,10 +10,12 @@ A method keeps its meaning once released. When the server adds a new version of 
 
 ## Unreleased
 
-In the contract but not in a release yet. Suggested next version: **0.1.1** (wording only, from 0.1.0).
+In the contract but not in a release yet. Suggested next version: **0.1.1** (additions, from 0.1.0).
 
 ### Other unreleased changes
 
+- Added optional field `Fill.fill_type` (response).
+- Added enum `FillType`.
 - Changed the environments section of the contract (review by hand).
 - Reworded the descriptions or examples of `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
 

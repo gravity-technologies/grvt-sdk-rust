@@ -3673,6 +3673,9 @@ pub struct Fill {
     /// The type of counterparty this fill was matched against (maker quote / resting order / forced-exit netting). Only set for RFQ venue fills; unset otherwise
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub counterparty_type: Option<e::RfqCounterpartyType>,
+    /// The kind of fill: a normal trade, a liquidation, or a settlement against GRVT
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fill_type: Option<e::FillType>,
 }
 impl Fill {
     /// Set event_time.
@@ -3733,6 +3736,8 @@ impl Fill {
     pub fn with_rfq_id(mut self, v: impl Into<String>) -> Self { self.rfq_id = Some(v.into()); self }
     /// Set counterparty_type.
     pub fn with_counterparty_type(mut self, v: e::RfqCounterpartyType) -> Self { self.counterparty_type = Some(v); self }
+    /// Set fill_type.
+    pub fn with_fill_type(mut self, v: e::FillType) -> Self { self.fill_type = Some(v); self }
 }
 
 /// The funding account summary, that reports the total equity and spot balances of a funding (main) account

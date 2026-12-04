@@ -675,6 +675,82 @@ impl WireEnum for DayOfWeek {
 
 crate::wire_enum!(DayOfWeek);
 
+/// What kind of fill this is.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum FillType {
+    /// Fills that predate this field. Use 'is_liquidation' for those
+    Unspecified,
+    /// A normal trade. Also covers derisk fills and the counterparty of a liquidation
+    Trade,
+    /// The account was liquidated. Set on the liquidated account's fills only
+    Liquidation,
+    /// A dust position closed against GRVT on a live instrument
+    PositionDustSettlement,
+    /// A position closed against GRVT on a delisted instrument
+    DelistingSettlement,
+    /// Dust spot balances converted against GRVT
+    SpotDustSettlement,
+    /// A spot conversion that repays a borrowed balance, manual or automatic, including the auto-exchange of an account under maintenance margin
+    RepaymentSettlement,
+    /// A value this SDK version does not know.
+    Unknown(String),
+}
+
+impl Default for FillType { fn default() -> Self { Self::Unknown(String::new()) } }
+impl FillType {
+    /// Every value this SDK knows.
+    pub const ALL: &'static [FillType] = &[Self::Unspecified, Self::Trade, Self::Liquidation, Self::PositionDustSettlement, Self::DelistingSettlement, Self::SpotDustSettlement, Self::RepaymentSettlement];
+
+    /// The wire value, e.g. "UNSPECIFIED".
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Unspecified => "UNSPECIFIED",
+            Self::Trade => "TRADE",
+            Self::Liquidation => "LIQUIDATION",
+            Self::PositionDustSettlement => "POSITION_DUST_SETTLEMENT",
+            Self::DelistingSettlement => "DELISTING_SETTLEMENT",
+            Self::SpotDustSettlement => "SPOT_DUST_SETTLEMENT",
+            Self::RepaymentSettlement => "REPAYMENT_SETTLEMENT",
+            Self::Unknown(s) => s,
+        }
+    }
+
+    pub fn from_wire(s: &str) -> Self {
+        match s {
+            "UNSPECIFIED" => Self::Unspecified,
+            "TRADE" => Self::Trade,
+            "LIQUIDATION" => Self::Liquidation,
+            "POSITION_DUST_SETTLEMENT" => Self::PositionDustSettlement,
+            "DELISTING_SETTLEMENT" => Self::DelistingSettlement,
+            "SPOT_DUST_SETTLEMENT" => Self::SpotDustSettlement,
+            "REPAYMENT_SETTLEMENT" => Self::RepaymentSettlement,
+            _ => Self::Unknown(s.to_owned()),
+        }
+    }
+}
+
+impl WireEnum for FillType {
+    fn wire_name(&self) -> &str {
+        self.as_str()
+    }
+
+    fn code(&self) -> Option<i64> {
+        match self {
+            Self::Unspecified => Some(0),
+            Self::Trade => Some(1),
+            Self::Liquidation => Some(2),
+            Self::PositionDustSettlement => Some(3),
+            Self::DelistingSettlement => Some(4),
+            Self::SpotDustSettlement => Some(5),
+            Self::RepaymentSettlement => Some(6),
+            Self::Unknown(_) => None,
+        }
+    }
+}
+
+crate::wire_enum!(FillType);
+
 /// Specifies different methods of aggregating historical funding rates
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
