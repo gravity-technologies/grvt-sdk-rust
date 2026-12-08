@@ -33,7 +33,7 @@ fn bench(name: &str, iters: u32, mut f: impl FnMut()) -> f64 {
             t.elapsed().as_nanos() as f64 / iters as f64
         })
         .collect();
-    runs.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    runs.sort_unstable_by(f64::total_cmp);
     let ns = runs[3];
     if ns >= 1000.0 {
         println!("{name:<52} {:>9.2} µs/op", ns / 1000.0);
