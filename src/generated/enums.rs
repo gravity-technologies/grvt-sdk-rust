@@ -1214,6 +1214,8 @@ pub enum OrderRejectReason {
     SfpPostOnlyNotAllowed,
     /// the order was rejected because its sub account is a vault in single-asset margin mode whose investment currency is not its quote currency, and such a vault...
     VaultNonQuoteInvestmentCurrency,
+    /// moving this margin into the isolated position would push the sub account's loan-to-value to the auto-exchange threshold; add collateral or reduce the size
+    IsolatedMarginExceedsLtv,
     /// rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product
     RfqIdRequiresStablePerp,
     /// is_private = true is not supported yet; private per-RFQ quote pools are post-MVP
@@ -1239,7 +1241,7 @@ pub enum OrderRejectReason {
 impl Default for OrderRejectReason { fn default() -> Self { Self::Unknown(String::new()) } }
 impl OrderRejectReason {
     /// Every value this SDK knows.
-    pub const ALL: &'static [OrderRejectReason] = &[Self::Unspecified, Self::ClientCancel, Self::ClientBulkCancel, Self::ClientSessionEnd, Self::MarketCancel, Self::IocCancel, Self::AonCancel, Self::FokCancel, Self::Expired, Self::FailPostOnly, Self::FailReduceOnly, Self::MmProtection, Self::SelfTradeProtection, Self::SelfMatchedSubaccount, Self::OverlappingClientOrderId, Self::BelowMargin, Self::Liquidation, Self::InstrumentInvalid, Self::InstrumentDeactivated, Self::SystemFailover, Self::Unauthorised, Self::SessionKeyExpired, Self::SubAccountNotFound, Self::NoTradePermission, Self::UnsupportedTimeInForce, Self::MultiLeggedOrder, Self::ExceedMaxPositionSize, Self::ExceedMaxSignatureExpiration, Self::MarketOrderWithLimitPrice, Self::ClientCancelOnDisconnectTriggered, Self::OcoCounterPartTriggered, Self::ReduceOnlyLimit, Self::ClientReplace, Self::DeriskMustBeIoc, Self::DeriskMustBeReduceOnly, Self::DeriskNotSupported, Self::InvalidOrderType, Self::CurrencyNotDefined, Self::InvalidChainId, Self::BuilderOrderFeeExceed, Self::BuilderOrderFeeNegative, Self::BuilderOrderBuilderNotAuthorized, Self::BuilderOrderBuilderNotExist, Self::TradePriceWorseThanBankruptcyPrice, Self::TooManyMakerOrders, Self::ReduceOnlyNotSupportedForSpotOrder, Self::TpslNotSupportedForSpotOrder, Self::SpotOrderNotSupported, Self::InsufficientBalance, Self::SpotTradingBlockedDuringSocializedLoss, Self::BelowMarginWithPenaltyDeviation, Self::CorporateAction, Self::NotQualifiedMaker, Self::PrivateQuoteRequiresRfq, Self::StablePerpRequiresPriceBound, Self::UnsupportedTriggerBy, Self::RfqNotFound, Self::RestingOrderWouldCross, Self::SessionClosed, Self::RfqTerminated, Self::StablePerpRequiresMultiAssetMode, Self::BorrowLimitExceededAfterTrade, Self::UndeployedLoanAutoExchange, Self::LiquidationAutoExchange, Self::UsdcCollateralDisabled, Self::SfpPostOnlyNotAllowed, Self::VaultNonQuoteInvestmentCurrency, Self::RfqIdRequiresStablePerp, Self::RfqPrivatePoolNotSupported, Self::RfqRequiresIoc, Self::RfqMismatch, Self::RfqAlreadyBound, Self::RfqMakerMustBeEcn, Self::FokNotSupported, Self::MarketOrderNotSupported, Self::StablePerpOrderNotSupported];
+    pub const ALL: &'static [OrderRejectReason] = &[Self::Unspecified, Self::ClientCancel, Self::ClientBulkCancel, Self::ClientSessionEnd, Self::MarketCancel, Self::IocCancel, Self::AonCancel, Self::FokCancel, Self::Expired, Self::FailPostOnly, Self::FailReduceOnly, Self::MmProtection, Self::SelfTradeProtection, Self::SelfMatchedSubaccount, Self::OverlappingClientOrderId, Self::BelowMargin, Self::Liquidation, Self::InstrumentInvalid, Self::InstrumentDeactivated, Self::SystemFailover, Self::Unauthorised, Self::SessionKeyExpired, Self::SubAccountNotFound, Self::NoTradePermission, Self::UnsupportedTimeInForce, Self::MultiLeggedOrder, Self::ExceedMaxPositionSize, Self::ExceedMaxSignatureExpiration, Self::MarketOrderWithLimitPrice, Self::ClientCancelOnDisconnectTriggered, Self::OcoCounterPartTriggered, Self::ReduceOnlyLimit, Self::ClientReplace, Self::DeriskMustBeIoc, Self::DeriskMustBeReduceOnly, Self::DeriskNotSupported, Self::InvalidOrderType, Self::CurrencyNotDefined, Self::InvalidChainId, Self::BuilderOrderFeeExceed, Self::BuilderOrderFeeNegative, Self::BuilderOrderBuilderNotAuthorized, Self::BuilderOrderBuilderNotExist, Self::TradePriceWorseThanBankruptcyPrice, Self::TooManyMakerOrders, Self::ReduceOnlyNotSupportedForSpotOrder, Self::TpslNotSupportedForSpotOrder, Self::SpotOrderNotSupported, Self::InsufficientBalance, Self::SpotTradingBlockedDuringSocializedLoss, Self::BelowMarginWithPenaltyDeviation, Self::CorporateAction, Self::NotQualifiedMaker, Self::PrivateQuoteRequiresRfq, Self::StablePerpRequiresPriceBound, Self::UnsupportedTriggerBy, Self::RfqNotFound, Self::RestingOrderWouldCross, Self::SessionClosed, Self::RfqTerminated, Self::StablePerpRequiresMultiAssetMode, Self::BorrowLimitExceededAfterTrade, Self::UndeployedLoanAutoExchange, Self::LiquidationAutoExchange, Self::UsdcCollateralDisabled, Self::SfpPostOnlyNotAllowed, Self::VaultNonQuoteInvestmentCurrency, Self::IsolatedMarginExceedsLtv, Self::RfqIdRequiresStablePerp, Self::RfqPrivatePoolNotSupported, Self::RfqRequiresIoc, Self::RfqMismatch, Self::RfqAlreadyBound, Self::RfqMakerMustBeEcn, Self::FokNotSupported, Self::MarketOrderNotSupported, Self::StablePerpOrderNotSupported];
 
     /// The wire value, e.g. "UNSPECIFIED".
     pub fn as_str(&self) -> &str {
@@ -1311,6 +1313,7 @@ impl OrderRejectReason {
             Self::UsdcCollateralDisabled => "USDC_COLLATERAL_DISABLED",
             Self::SfpPostOnlyNotAllowed => "SFP_POST_ONLY_NOT_ALLOWED",
             Self::VaultNonQuoteInvestmentCurrency => "VAULT_NON_QUOTE_INVESTMENT_CURRENCY",
+            Self::IsolatedMarginExceedsLtv => "ISOLATED_MARGIN_EXCEEDS_LTV",
             Self::RfqIdRequiresStablePerp => "RFQ_ID_REQUIRES_STABLE_PERP",
             Self::RfqPrivatePoolNotSupported => "RFQ_PRIVATE_POOL_NOT_SUPPORTED",
             Self::RfqRequiresIoc => "RFQ_REQUIRES_IOC",
@@ -1393,6 +1396,7 @@ impl OrderRejectReason {
             "USDC_COLLATERAL_DISABLED" => Self::UsdcCollateralDisabled,
             "SFP_POST_ONLY_NOT_ALLOWED" => Self::SfpPostOnlyNotAllowed,
             "VAULT_NON_QUOTE_INVESTMENT_CURRENCY" => Self::VaultNonQuoteInvestmentCurrency,
+            "ISOLATED_MARGIN_EXCEEDS_LTV" => Self::IsolatedMarginExceedsLtv,
             "RFQ_ID_REQUIRES_STABLE_PERP" => Self::RfqIdRequiresStablePerp,
             "RFQ_PRIVATE_POOL_NOT_SUPPORTED" => Self::RfqPrivatePoolNotSupported,
             "RFQ_REQUIRES_IOC" => Self::RfqRequiresIoc,
@@ -1481,6 +1485,7 @@ impl WireEnum for OrderRejectReason {
             Self::UsdcCollateralDisabled => Some(70),
             Self::SfpPostOnlyNotAllowed => Some(71),
             Self::VaultNonQuoteInvestmentCurrency => Some(72),
+            Self::IsolatedMarginExceedsLtv => Some(73),
             Self::RfqIdRequiresStablePerp => Some(161),
             Self::RfqPrivatePoolNotSupported => Some(162),
             Self::RfqRequiresIoc => Some(163),

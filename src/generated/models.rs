@@ -4898,6 +4898,9 @@ pub struct SubAccount {
     pub margin_balance: rust_decimal::Decimal,
     /// Whether algo trading is enabled for this sub account
     pub algo_trading_enabled: bool,
+    /// Loan-to-value of the cross wallet, in percent: total borrowed value divided by total collateral value, each adjusted by the auto-exchange fee.
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "c::opt_decimal")]
+    pub ltv: Option<rust_decimal::Decimal>,
 }
 impl SubAccount {
     /// Set event_time.
@@ -4942,6 +4945,8 @@ impl SubAccount {
     pub fn with_margin_balance(mut self, v: rust_decimal::Decimal) -> Self { self.margin_balance = v; self }
     /// Set algo_trading_enabled.
     pub fn with_algo_trading_enabled(mut self, v: bool) -> Self { self.algo_trading_enabled = v; self }
+    /// Set ltv.
+    pub fn with_ltv(mut self, v: rust_decimal::Decimal) -> Self { self.ltv = Some(v); self }
 }
 
 /// An asset supported for a given wallet type

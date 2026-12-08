@@ -11023,6 +11023,16 @@
           "json_type": "boolean",
           "description": "Whether algo trading is enabled for this sub account",
           "example": false
+        },
+        {
+          "name": "ltv",
+          "lite": "l",
+          "type": "string",
+          "kind": "decimal",
+          "json_type": "string",
+          "optional": true,
+          "description": "Loan-to-value of the cross wallet, in percent: total borrowed value divided by total collateral value, each adjusted by the auto-exchange fee.\nOnce this reaches the exchange's LTV threshold, collateral is automatically exchanged to repay the borrowed amount.\n0 when that cannot happen: the sub account holds a cross position, or the exchange has LTV auto-exchange turned off. Also 0 if the value cannot be computed, for example while a price is missing.\nOnly reported for multi-asset-mode sub accounts",
+          "example": "45.5"
         }
       ]
     },
@@ -14775,6 +14785,11 @@
           "name": "VAULT_NON_QUOTE_INVESTMENT_CURRENCY",
           "value": 72,
           "description": "the order was rejected because its sub account is a vault in single-asset margin mode whose investment currency is not its quote currency, and such a vault cannot trade"
+        },
+        {
+          "name": "ISOLATED_MARGIN_EXCEEDS_LTV",
+          "value": 73,
+          "description": "moving this margin into the isolated position would push the sub account's loan-to-value to the auto-exchange threshold; add collateral or reduce the size"
         },
         {
           "name": "RFQ_ID_REQUIRES_STABLE_PERP",

@@ -2229,6 +2229,8 @@ struct SubAccount {
     margin_balance: rust_decimal::Decimal,
     #[serde(rename = "at")]
     algo_trading_enabled: bool,
+    #[serde(rename = "l", default, skip_serializing_if = "Option::is_none", with = "c::opt_decimal")]
+    ltv: Option<rust_decimal::Decimal>,
 }
 crate::lite_codec!(m::SubAccount, SubAccount, decode);
 
