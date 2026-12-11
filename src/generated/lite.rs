@@ -121,8 +121,6 @@ struct AlgoOrderState {
     traded_size: rust_decimal::Decimal,
     #[serde(rename = "af", with = "c::required_decimal")]
     avg_fill_price: rust_decimal::Decimal,
-    #[serde(rename = "tt", default, skip_serializing_if = "Option::is_none")]
-    trigger_time: Option<crate::Timestamp>,
     #[serde(rename = "ut")]
     update_time: crate::Timestamp,
     #[serde(rename = "c", default, skip_serializing_if = "Option::is_none", with = "l::nested")]

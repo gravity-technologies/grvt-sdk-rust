@@ -3386,17 +3386,6 @@
           "example": "60000.4"
         },
         {
-          "name": "trigger_time",
-          "lite": "tt",
-          "type": "timestamp",
-          "kind": "timestamp",
-          "json_type": "string",
-          "optional": true,
-          "default": "0",
-          "description": "Time at which the algo order was triggered in unix nanoseconds, 0 if not triggered yet",
-          "example": "1697788800000000000"
-        },
-        {
           "name": "update_time",
           "lite": "ut",
           "type": "timestamp",

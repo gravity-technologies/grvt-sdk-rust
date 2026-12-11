@@ -228,9 +228,6 @@ pub struct AlgoOrderState {
     /// The average fill price across all sub-orders
     #[serde(with = "c::required_decimal")]
     pub avg_fill_price: rust_decimal::Decimal,
-    /// Time at which the algo order was triggered in unix nanoseconds, 0 if not triggered yet
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trigger_time: Option<crate::Timestamp>,
     /// Time at which the algo order was updated by GRVT in unix nanoseconds
     pub update_time: crate::Timestamp,
     /// Chase order state. Set only when the algo order type is CHASE
@@ -252,8 +249,6 @@ impl AlgoOrderState {
     pub fn with_traded_size(mut self, v: rust_decimal::Decimal) -> Self { self.traded_size = v; self }
     /// Set avg_fill_price.
     pub fn with_avg_fill_price(mut self, v: rust_decimal::Decimal) -> Self { self.avg_fill_price = v; self }
-    /// Set trigger_time.
-    pub fn with_trigger_time(mut self, v: crate::Timestamp) -> Self { self.trigger_time = Some(v); self }
     /// Set update_time.
     pub fn with_update_time(mut self, v: crate::Timestamp) -> Self { self.update_time = v; self }
     /// Set chase.

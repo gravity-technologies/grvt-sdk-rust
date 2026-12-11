@@ -10,7 +10,11 @@ A method keeps its meaning once released. When the server adds a new version of 
 
 ## Unreleased
 
-In the contract but not in a release yet. Suggested next version: **0.1.1** (additions, from 0.1.0).
+In the contract but not in a release yet. Suggested next version: **0.2.0** (breaking changes, from 0.1.0).
+
+### Unreleased breaking changes
+
+- Removed field `AlgoOrderState.trigger_time` (request and response).
 
 ### Other unreleased changes
 
