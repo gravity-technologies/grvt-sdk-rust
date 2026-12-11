@@ -573,6 +573,9 @@ pub struct ApiCancelAllOrdersRequest {
     /// The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be cancelled
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quote: Option<Vec<String>>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiCancelAllOrdersRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -587,6 +590,8 @@ impl ApiCancelAllOrdersRequest {
     pub fn with_base(mut self, v: Vec<String>) -> Self { self.base = Some(v); self }
     /// Set quote.
     pub fn with_quote(mut self, v: Vec<String>) -> Self { self.quote = Some(v); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// Arm, refresh or stop a dead man's switch for one sub-account: if the countdown reaches zero before you call again, the exchange cancels all of that sub-account's open orders.
@@ -957,6 +962,9 @@ pub struct ApiFillHistoryRequest {
     /// The cursor to indicate when to start the query from
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cursor: Option<String>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiFillHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -979,6 +987,8 @@ impl ApiFillHistoryRequest {
     pub fn with_limit(mut self, v: u32) -> Self { self.limit = Some(v); self }
     /// Set cursor.
     pub fn with_cursor(mut self, v: impl Into<String>) -> Self { self.cursor = Some(v.into()); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// ApiFillHistoryResponse.
@@ -1046,6 +1056,9 @@ pub struct ApiFundingPaymentHistoryRequest {
     /// The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quote: Option<Vec<String>>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiFundingPaymentHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -1070,6 +1083,8 @@ impl ApiFundingPaymentHistoryRequest {
     pub fn with_base(mut self, v: Vec<String>) -> Self { self.base = Some(v); self }
     /// Set quote.
     pub fn with_quote(mut self, v: Vec<String>) -> Self { self.quote = Some(v); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// ApiFundingPaymentHistoryResponse.
@@ -1778,6 +1793,9 @@ pub struct ApiOpenOrdersRequest {
     /// The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quote: Option<Vec<String>>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiOpenOrdersRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -1792,6 +1810,8 @@ impl ApiOpenOrdersRequest {
     pub fn with_base(mut self, v: Vec<String>) -> Self { self.base = Some(v); self }
     /// Set quote.
     pub fn with_quote(mut self, v: Vec<String>) -> Self { self.quote = Some(v); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// Retrieves all open orders for the account. This may not match new orders in flight.
@@ -1835,6 +1855,9 @@ pub struct ApiOrderHistoryRequest {
     /// The cursor to indicate when to start the query from
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cursor: Option<String>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiOrderHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -1857,6 +1880,8 @@ impl ApiOrderHistoryRequest {
     pub fn with_limit(mut self, v: u32) -> Self { self.limit = Some(v); self }
     /// Set cursor.
     pub fn with_cursor(mut self, v: impl Into<String>) -> Self { self.cursor = Some(v.into()); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// ApiOrderHistoryResponse.
@@ -2071,6 +2096,9 @@ pub struct ApiPositionHistoryRequest {
     /// The margin type filter to apply. If nil, this defaults to all margin types. Otherwise, only positions matching the filter will be returned
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub margin_type: Option<Vec<e::PositionMarginType>>,
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only positions matching the filter will be...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub instruments: Option<Vec<String>>,
 }
 impl ApiPositionHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -2101,6 +2129,8 @@ impl ApiPositionHistoryRequest {
     pub fn with_is_short(mut self, v: bool) -> Self { self.is_short = Some(v); self }
     /// Set margin_type.
     pub fn with_margin_type(mut self, v: Vec<e::PositionMarginType>) -> Self { self.margin_type = Some(v); self }
+    /// Set instruments.
+    pub fn with_instruments(mut self, v: Vec<String>) -> Self { self.instruments = Some(v); self }
 }
 
 /// ApiPositionHistoryResponse.

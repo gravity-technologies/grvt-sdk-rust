@@ -477,6 +477,12 @@ pub const INVALID_CANDLESTICK_TYPE_FOR_SPOT: u32 = 3042;
 /// 3043 (HTTP 400): Candlestick type not supported for this instrument
 pub const INVALID_CANDLESTICK_TYPE_FOR_STABLE_PERP: u32 = 3043;
 
+/// 3050 (HTTP 400): Instruments filter cannot be combined with the instrument, kind, base or quote filters
+pub const INSTRUMENTS_FILTER_CONFLICT: u32 = 3050;
+
+/// 3051 (HTTP 400): Instruments filter has too many instruments
+pub const TOO_MANY_INSTRUMENTS: u32 = 3051;
+
 /// 4000 (HTTP 400): Insufficient balance to complete transfer
 pub const INSUFFICIENT_BALANCE_TO_TRANSFER: u32 = 4000;
 
@@ -908,6 +914,8 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: INVALID_CANDLESTICK_TYPE, name: "InvalidCandlestickType", status: 400, message: "Candlestick type is invalid", retryable: false },
     ErrorInfo { code: INVALID_CANDLESTICK_TYPE_FOR_SPOT, name: "InvalidCandlestickTypeForSpot", status: 400, message: "Candlestick type is not applicable for spot instruments", retryable: false },
     ErrorInfo { code: INVALID_CANDLESTICK_TYPE_FOR_STABLE_PERP, name: "InvalidCandlestickTypeForStablePerp", status: 400, message: "Candlestick type not supported for this instrument", retryable: false },
+    ErrorInfo { code: INSTRUMENTS_FILTER_CONFLICT, name: "InstrumentsFilterConflict", status: 400, message: "Instruments filter cannot be combined with the instrument, kind, base or quote filters", retryable: false },
+    ErrorInfo { code: TOO_MANY_INSTRUMENTS, name: "TooManyInstruments", status: 400, message: "Instruments filter has too many instruments", retryable: false },
     ErrorInfo { code: INSUFFICIENT_BALANCE_TO_TRANSFER, name: "InsufficientBalanceToTransfer", status: 400, message: "Insufficient balance to complete transfer", retryable: false },
     ErrorInfo { code: TRANSFER_FAILED_REASON_UNREFINED, name: "TransferFailedReasonUnrefined", status: 400, message: "Transfer failed with an unrefined failure reason, please report to GRVT", retryable: false },
     ErrorInfo { code: BOTH_TRANSFER_WALLET_TYPE_MUST_BE_PROVIDED, name: "BothTransferWalletTypeMustBeProvided", status: 400, message: "Both transfer wallet types must be provided", retryable: false },

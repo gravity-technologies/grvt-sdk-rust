@@ -709,7 +709,9 @@
         1006,
         1008,
         1014,
-        1015
+        1015,
+        3050,
+        3051
       ]
     },
     {
@@ -735,7 +737,9 @@
         1008,
         1014,
         1015,
-        3007
+        3007,
+        3050,
+        3051
       ]
     },
     {
@@ -1116,7 +1120,9 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        3050,
+        3051
       ]
     },
     {
@@ -1338,7 +1344,9 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        3050,
+        3051
       ]
     },
     {
@@ -1363,7 +1371,9 @@
         1006,
         1008,
         1014,
-        1015
+        1015,
+        3050,
+        3051
       ]
     },
     {
@@ -1477,7 +1487,9 @@
         1008,
         1014,
         1015,
-        3007
+        3007,
+        3050,
+        3051
       ]
     },
     {
@@ -3924,6 +3936,22 @@
             "USDT",
             "USDC"
           ]
+        },
+        {
+          "name": "instruments",
+          "lite": "i",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be cancelled. Cannot be combined with `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
+          ]
         }
       ]
     },
@@ -4533,6 +4561,22 @@
           "optional": true,
           "description": "The cursor to indicate when to start the query from",
           "example": ""
+        },
+        {
+          "name": "instruments",
+          "lite": "i",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be returned. Cannot be combined with `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
+          ]
         }
       ]
     },
@@ -4697,6 +4741,22 @@
           "example": [
             "USDT",
             "USDC"
+          ]
+        },
+        {
+          "name": "instruments",
+          "lite": "i1",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be returned. Cannot be combined with `instrument`, `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
           ]
         }
       ]
@@ -5790,6 +5850,22 @@
             "USDT",
             "USDC"
           ]
+        },
+        {
+          "name": "instruments",
+          "lite": "i",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be returned. Cannot be combined with `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
+          ]
         }
       ]
     },
@@ -5913,6 +5989,22 @@
           "optional": true,
           "description": "The cursor to indicate when to start the query from",
           "example": ""
+        },
+        {
+          "name": "instruments",
+          "lite": "i",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be returned. Cannot be combined with `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
+          ]
         }
       ]
     },
@@ -6338,6 +6430,22 @@
           "example": [
             "CROSS",
             "ISOLATED"
+          ]
+        },
+        {
+          "name": "instruments",
+          "lite": "i",
+          "type": "asset",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only positions matching the filter will be returned. Cannot be combined with `kind`, `base` or `quote`.",
+          "example": [
+            "BTC_USDT_Perp",
+            "ETH_USDT_Perp"
           ]
         }
       ]
@@ -16472,6 +16580,20 @@
         "name": "ErrInvalidCandlestickTypeForStablePerp",
         "status": 400,
         "message": "Candlestick type not supported for this instrument",
+        "retryable": false
+      },
+      {
+        "code": 3050,
+        "name": "ErrInstrumentsFilterConflict",
+        "status": 400,
+        "message": "Instruments filter cannot be combined with the instrument, kind, base or quote filters",
+        "retryable": false
+      },
+      {
+        "code": 3051,
+        "name": "ErrTooManyInstruments",
+        "status": 400,
+        "message": "Instruments filter has too many instruments",
         "retryable": false
       },
       {

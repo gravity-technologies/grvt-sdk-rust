@@ -1026,6 +1026,13 @@ impl<Resp> RpcCall<'_, m::ApiFillHistoryRequest, Resp> {
         if let Some(fields) = &mut self.provided { fields.insert("cursor"); }
         self
     }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
+        self
+    }
 }
 
 impl<Resp> RpcCall<'_, m::ApiFundingPaymentHistoryRequest, Resp> {
@@ -1089,6 +1096,13 @@ impl<Resp> RpcCall<'_, m::ApiFundingPaymentHistoryRequest, Resp> {
     pub fn quote(mut self, v: Vec<String>) -> Self {
         self.req.quote = Some(v);
         if let Some(fields) = &mut self.provided { fields.insert("quote"); }
+        self
+    }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
         self
     }
 }
@@ -1305,6 +1319,13 @@ impl<Resp> RpcCall<'_, m::ApiCancelAllOrdersRequest, Resp> {
         if let Some(fields) = &mut self.provided { fields.insert("quote"); }
         self
     }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
+        self
+    }
 }
 
 impl<Resp> RpcCall<'_, m::ApiCancelOnDisconnectRequest, Resp> {
@@ -1413,6 +1434,13 @@ impl<Resp> RpcCall<'_, m::ApiOpenOrdersRequest, Resp> {
         if let Some(fields) = &mut self.provided { fields.insert("quote"); }
         self
     }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
+        self
+    }
 }
 
 impl<Resp> RpcCall<'_, m::ApiOrderHistoryRequest, Resp> {
@@ -1469,6 +1497,13 @@ impl<Resp> RpcCall<'_, m::ApiOrderHistoryRequest, Resp> {
     pub fn cursor(mut self, v: impl Into<String>) -> Self {
         self.req.cursor = Some(v.into());
         if let Some(fields) = &mut self.provided { fields.insert("cursor"); }
+        self
+    }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
         self
     }
 }
@@ -1617,6 +1652,13 @@ impl<Resp> RpcCall<'_, m::ApiPositionHistoryRequest, Resp> {
     pub fn margin_type(mut self, v: Vec<e::PositionMarginType>) -> Self {
         self.req.margin_type = Some(v);
         if let Some(fields) = &mut self.provided { fields.insert("margin_type"); }
+        self
+    }
+
+    /// The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only positions matching the filter will be...
+    pub fn instruments(mut self, v: Vec<String>) -> Self {
+        self.req.instruments = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("instruments"); }
         self
     }
 }

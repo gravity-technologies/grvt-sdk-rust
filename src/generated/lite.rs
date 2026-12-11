@@ -263,6 +263,8 @@ struct ApiCancelAllOrdersRequest {
     base: Option<Vec<String>>,
     #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
     quote: Option<Vec<String>>,
+    #[serde(rename = "i", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiCancelAllOrdersRequest, ApiCancelAllOrdersRequest, encode);
 
@@ -443,6 +445,8 @@ struct ApiFillHistoryRequest {
     limit: Option<u32>,
     #[serde(rename = "c", default, skip_serializing_if = "Option::is_none")]
     cursor: Option<String>,
+    #[serde(rename = "i", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiFillHistoryRequest, ApiFillHistoryRequest, encode);
 
@@ -487,6 +491,8 @@ struct ApiFundingPaymentHistoryRequest {
     base: Option<Vec<String>>,
     #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
     quote: Option<Vec<String>>,
+    #[serde(rename = "i1", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiFundingPaymentHistoryRequest, ApiFundingPaymentHistoryRequest, encode);
 
@@ -856,6 +862,8 @@ struct ApiOpenOrdersRequest {
     base: Option<Vec<String>>,
     #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
     quote: Option<Vec<String>>,
+    #[serde(rename = "i", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiOpenOrdersRequest, ApiOpenOrdersRequest, encode);
 
@@ -886,6 +894,8 @@ struct ApiOrderHistoryRequest {
     limit: Option<u32>,
     #[serde(rename = "c", default, skip_serializing_if = "Option::is_none")]
     cursor: Option<String>,
+    #[serde(rename = "i", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiOrderHistoryRequest, ApiOrderHistoryRequest, encode);
 
@@ -998,6 +1008,8 @@ struct ApiPositionHistoryRequest {
     is_short: Option<bool>,
     #[serde(rename = "mt", default, skip_serializing_if = "Option::is_none")]
     margin_type: Option<Vec<e::PositionMarginType>>,
+    #[serde(rename = "i", default, skip_serializing_if = "Option::is_none")]
+    instruments: Option<Vec<String>>,
 }
 crate::lite_codec!(m::ApiPositionHistoryRequest, ApiPositionHistoryRequest, encode);
 

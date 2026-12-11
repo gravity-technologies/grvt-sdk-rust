@@ -14,11 +14,19 @@ In the contract but not in a release yet. Suggested next version: **0.1.1** (add
 
 ### Other unreleased changes
 
+- Added optional field `ApiCancelAllOrdersRequest.instruments` (request).
+- Added optional field `ApiFillHistoryRequest.instruments` (request).
+- Added optional field `ApiFundingPaymentHistoryRequest.instruments` (request).
+- Added optional field `ApiOpenOrdersRequest.instruments` (request).
+- Added optional field `ApiOrderHistoryRequest.instruments` (request).
+- Added optional field `ApiPositionHistoryRequest.instruments` (request).
 - Added optional field `Fill.fill_type` (response).
 - Added optional field `SubAccount.ltv` (response).
 - Added enum `FillType`.
 - Added value `ISOLATED_MARGIN_EXCEEDS_LTV` to enum `OrderRejectReason`.
 - Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
+- Added error code 3050 (`ErrInstrumentsFilterConflict`).
+- Added error code 3051 (`ErrTooManyInstruments`).
 - Changed the environments section of the contract (review by hand).
 - Reworded the descriptions or examples of `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
 
