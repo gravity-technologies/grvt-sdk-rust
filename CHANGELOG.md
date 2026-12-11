@@ -18,6 +18,7 @@ In the contract but not in a release yet. Suggested next version: **0.1.1** (add
 - Added optional field `SubAccount.ltv` (response).
 - Added enum `FillType`.
 - Added value `ISOLATED_MARGIN_EXCEEDS_LTV` to enum `OrderRejectReason`.
+- Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
 - Changed the environments section of the contract (review by hand).
 - Reworded the descriptions or examples of `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
 

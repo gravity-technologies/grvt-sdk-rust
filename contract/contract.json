@@ -14792,6 +14792,11 @@
           "description": "moving this margin into the isolated position would push the sub account's loan-to-value to the auto-exchange threshold; add collateral or reduce the size"
         },
         {
+          "name": "ORDER_REPRICED",
+          "value": 74,
+          "description": "the sub-order of a chase algo order was cancelled by a re-price, which replaced it with a new sub-order at an updated price. Whatever it had traded before stays filled"
+        },
+        {
           "name": "RFQ_ID_REQUIRES_STABLE_PERP",
           "value": 161,
           "description": "rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product"
