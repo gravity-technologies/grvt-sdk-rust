@@ -95,12 +95,10 @@
           "result": "WSUnsubscribeResult"
         },
         {
-          "method": "unsubscribe_all",
-          "note": "server comment: not thread-safe, unused in production"
+          "method": "unsubscribe_all"
         },
         {
-          "method": "list",
-          "note": "server comment: not thread-safe, unused in production"
+          "method": "list"
         }
       ],
       "error_body": {
@@ -14368,7 +14366,7 @@
         {
           "name": "TRADE",
           "value": 1,
-          "description": "A normal trade. Also covers derisk fills and the counterparty of a liquidation"
+          "description": "A normal trade. Also covers derisk fills"
         },
         {
           "name": "LIQUIDATION",

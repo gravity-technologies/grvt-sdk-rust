@@ -681,7 +681,7 @@ crate::wire_enum!(DayOfWeek);
 pub enum FillType {
     /// Fills that predate this field. Use 'is_liquidation' for those
     Unspecified,
-    /// A normal trade. Also covers derisk fills and the counterparty of a liquidation
+    /// A normal trade. Also covers derisk fills
     Trade,
     /// The account was liquidated. Set on the liquidated account's fills only
     Liquidation,
