@@ -3258,6 +3258,7 @@ crate::full_codec!(m::EdgeWalletLoginRequestInput);
 crate::full_codec!(m::EdgeApiKeyLoginRequest);
 crate::full_codec!(m::EdgeLoginResponse);
 crate::full_codec!(m::EdgeLoginError);
+crate::full_codec!(m::EdgeWalletLoginError);
 crate::full_codec!(m::EdgeWalletLoginRequest);
 crate::full_codec!(m::EdgeWalletLoginResponse);
 

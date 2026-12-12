@@ -24,6 +24,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added optional field `ApiOpenOrdersRequest.instruments` (request).
 - Added optional field `ApiOrderHistoryRequest.instruments` (request).
 - Added optional field `ApiPositionHistoryRequest.instruments` (request).
+- Added type `EdgeWalletLoginError`.
 - Added optional field `Fill.fill_type` (response).
 - Added optional field `SubAccount.ltv` (response).
 - Added enum `FillType`.

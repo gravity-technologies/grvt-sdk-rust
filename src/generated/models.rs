@@ -8055,6 +8055,23 @@ impl EdgeLoginError {
     pub fn with_error(mut self, v: impl Into<String>) -> Self { self.error = v.into(); self }
 }
 
+/// EdgeWalletLoginError.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EdgeWalletLoginError {
+    /// HTTP status code, repeated in the body.
+    #[serde(with = "c::required_num")]
+    pub status: i32,
+    /// Human-readable reason.
+    pub message: String,
+}
+impl EdgeWalletLoginError {
+    /// Set status.
+    pub fn with_status(mut self, v: i32) -> Self { self.status = v; self }
+    /// Set message.
+    pub fn with_message(mut self, v: impl Into<String>) -> Self { self.message = v.into(); self }
+}
+
 /// EdgeWalletLoginRequest.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]

@@ -234,7 +234,7 @@
             "message": "Internal Server Error"
           }
         ],
-        "error_body": "plain text (httputil.WriteError)"
+        "error_body": "EdgeWalletLoginError"
       }
     ],
     "types": [
@@ -290,6 +290,23 @@
           },
           {
             "name": "error",
+            "type": "string",
+            "kind": "primitive",
+            "description": "Human-readable reason."
+          }
+        ]
+      },
+      {
+        "name": "EdgeWalletLoginError",
+        "fields": [
+          {
+            "name": "status",
+            "type": "int32",
+            "kind": "primitive",
+            "description": "HTTP status code, repeated in the body."
+          },
+          {
+            "name": "message",
             "type": "string",
             "kind": "primitive",
             "description": "Human-readable reason."
