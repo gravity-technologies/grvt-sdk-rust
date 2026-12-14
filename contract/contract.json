@@ -542,8 +542,18 @@
         1001,
         1002,
         1003,
+        1004,
         1006,
-        1008
+        1008,
+        2003,
+        2011,
+        2061,
+        2091,
+        7920,
+        7921,
+        7922,
+        7923,
+        7924
       ]
     },
     {
@@ -17249,6 +17259,41 @@
         "name": "ErrTradingCouponNotTransferable",
         "status": 400,
         "message": "Trading coupons move only by an adjustment or a liquidation.",
+        "retryable": false
+      },
+      {
+        "code": 7920,
+        "name": "ErrAlgoOrderDisabled",
+        "status": 503,
+        "message": "Algo orders are currently disabled",
+        "retryable": true
+      },
+      {
+        "code": 7921,
+        "name": "ErrChaseOrderDisabled",
+        "status": 503,
+        "message": "Chase orders are currently disabled",
+        "retryable": true
+      },
+      {
+        "code": 7922,
+        "name": "ErrChaseOrderStablePerpDisabled",
+        "status": 503,
+        "message": "Chase orders are currently disabled for stable perpetuals",
+        "retryable": true
+      },
+      {
+        "code": 7923,
+        "name": "ErrAlgoTradingNotEnabled",
+        "status": 403,
+        "message": "Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order",
+        "retryable": false
+      },
+      {
+        "code": 7924,
+        "name": "AlgoOrderIDShouldBeEmpty",
+        "status": 400,
+        "message": "Algo order ID should be empty when creating an algo order",
         "retryable": false
       }
     ]

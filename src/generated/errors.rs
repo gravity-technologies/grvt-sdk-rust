@@ -756,6 +756,21 @@ pub const VALUE_OVERFLOW: u32 = 7812;
 /// 7901 (HTTP 400): Trading coupons move only by an adjustment or a liquidation.
 pub const TRADING_COUPON_NOT_TRANSFERABLE: u32 = 7901;
 
+/// 7920 (HTTP 503): Algo orders are currently disabled
+pub const ALGO_ORDER_DISABLED: u32 = 7920;
+
+/// 7921 (HTTP 503): Chase orders are currently disabled
+pub const CHASE_ORDER_DISABLED: u32 = 7921;
+
+/// 7922 (HTTP 503): Chase orders are currently disabled for stable perpetuals
+pub const CHASE_ORDER_STABLE_PERP_DISABLED: u32 = 7922;
+
+/// 7923 (HTTP 403): Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order
+pub const ALGO_TRADING_NOT_ENABLED: u32 = 7923;
+
+/// 7924 (HTTP 400): Algo order ID should be empty when creating an algo order
+pub const ALGO_ORDER_ID_SHOULD_BE_EMPTY: u32 = 7924;
+
 /// Every error code, sorted by code. The core request functions and the client classify errors with it.
 pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: UNAUTHORIZED, name: "Unauthorized", status: 401, message: "You need to authenticate prior to using this functionality", retryable: false },
@@ -1007,4 +1022,9 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: NEGATIVE_BALANCE, name: "NegativeBalance", status: 400, message: "This conversion would leave a negative balance.", retryable: false },
     ErrorInfo { code: VALUE_OVERFLOW, name: "ValueOverflow", status: 400, message: "The convert amount is too large to be represented. Please use a smaller amount.", retryable: false },
     ErrorInfo { code: TRADING_COUPON_NOT_TRANSFERABLE, name: "TradingCouponNotTransferable", status: 400, message: "Trading coupons move only by an adjustment or a liquidation.", retryable: false },
+    ErrorInfo { code: ALGO_ORDER_DISABLED, name: "AlgoOrderDisabled", status: 503, message: "Algo orders are currently disabled", retryable: true },
+    ErrorInfo { code: CHASE_ORDER_DISABLED, name: "ChaseOrderDisabled", status: 503, message: "Chase orders are currently disabled", retryable: true },
+    ErrorInfo { code: CHASE_ORDER_STABLE_PERP_DISABLED, name: "ChaseOrderStablePerpDisabled", status: 503, message: "Chase orders are currently disabled for stable perpetuals", retryable: true },
+    ErrorInfo { code: ALGO_TRADING_NOT_ENABLED, name: "AlgoTradingNotEnabled", status: 403, message: "Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order", retryable: false },
+    ErrorInfo { code: ALGO_ORDER_ID_SHOULD_BE_EMPTY, name: "AlgoOrderIDShouldBeEmpty", status: 400, message: "Algo order ID should be empty when creating an algo order", retryable: false },
 ]);
