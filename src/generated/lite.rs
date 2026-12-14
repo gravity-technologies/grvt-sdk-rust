@@ -1576,6 +1576,8 @@ struct ClientTier {
     spot_maker_fee: i32,
     #[serde(rename = "sb", with = "l::nested")]
     spot_borrow_configs: Option<Vec<m::ApiSpotBorrowConfig>>,
+    #[serde(rename = "ac", default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
+    algo_chase_bbo_fee: Option<i32>,
 }
 crate::lite_codec!(m::ClientTier, ClientTier, decode);
 

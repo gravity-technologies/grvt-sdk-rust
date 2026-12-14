@@ -3484,6 +3484,9 @@ pub struct ClientTier {
     /// Per-currency borrow & collateral limits for this tier. Populated only in the funding_account_summary response; empty in raw config contexts.
     #[serde(deserialize_with = "c::required_nullable")]
     pub spot_borrow_configs: Option<Vec<ApiSpotBorrowConfig>>,
+    /// Flat maker fee rate of a chase algo order in Best Bid/Ask mode, in centi-beeps.
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
+    pub algo_chase_bbo_fee: Option<i32>,
 }
 impl ClientTier {
     /// Set tier.
@@ -3502,6 +3505,8 @@ impl ClientTier {
     pub fn with_spot_maker_fee(mut self, v: i32) -> Self { self.spot_maker_fee = v; self }
     /// Set spot_borrow_configs.
     pub fn with_spot_borrow_configs(mut self, v: Vec<ApiSpotBorrowConfig>) -> Self { self.spot_borrow_configs = Some(v); self }
+    /// Set algo_chase_bbo_fee.
+    pub fn with_algo_chase_bbo_fee(mut self, v: i32) -> Self { self.algo_chase_bbo_fee = Some(v); self }
 }
 
 /// CurrencyDetail.
