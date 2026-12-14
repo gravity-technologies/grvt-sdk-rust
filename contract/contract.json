@@ -545,15 +545,46 @@
         1004,
         1006,
         1008,
+        2001,
         2003,
+        2008,
         2011,
+        2012,
         2061,
+        2062,
+        2064,
+        2065,
+        2066,
+        2067,
+        2080,
+        2081,
+        2083,
         2091,
+        2147,
+        2400,
+        2401,
+        3004,
+        3005,
+        3006,
+        3020,
+        7303,
+        7304,
+        7306,
+        7307,
+        7501,
+        7504,
+        7505,
+        7506,
+        7723,
         7920,
         7921,
         7922,
         7923,
-        7924
+        7924,
+        7925,
+        7926,
+        7927,
+        7928
       ]
     },
     {
@@ -1104,7 +1135,8 @@
         7712,
         7723,
         7724,
-        7726
+        7726,
+        7924
       ],
       "signs": {
         "field": "orders[]",
@@ -1302,7 +1334,8 @@
         7712,
         7723,
         7724,
-        7726
+        7726,
+        7924
       ],
       "signs": {
         "field": "order",
@@ -17024,6 +17057,13 @@
         "retryable": false
       },
       {
+        "code": 7307,
+        "name": "ErrOpenInterestCapExceeded",
+        "status": 400,
+        "message": "Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders (`reduce_only` as true) are allowed until open interest falls back below the cap.",
+        "retryable": false
+      },
+      {
         "code": 7450,
         "name": "AddMarginFailed",
         "status": 400,
@@ -17295,6 +17335,34 @@
         "status": 400,
         "message": "Algo order ID should be empty when creating an algo order",
         "retryable": false
+      },
+      {
+        "code": 7925,
+        "name": "ErrChaseMaxDistanceInvalid",
+        "status": 400,
+        "message": "Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of the mark price",
+        "retryable": false
+      },
+      {
+        "code": 7926,
+        "name": "ErrMaxAlgoOrdersPerInstrumentExceed",
+        "status": 400,
+        "message": "Max algo orders per instrument and direction exceeded for this account",
+        "retryable": false
+      },
+      {
+        "code": 7927,
+        "name": "ErrMaxAlgoOrdersExceeded",
+        "status": 429,
+        "message": "Max algo orders exceeded for this account",
+        "retryable": false
+      },
+      {
+        "code": 7928,
+        "name": "ErrAlgoOrderCapacityReached",
+        "status": 503,
+        "message": "Algo orders are temporarily at capacity. Please try again later",
+        "retryable": true
       }
     ]
   },

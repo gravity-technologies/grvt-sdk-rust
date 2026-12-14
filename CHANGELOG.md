@@ -34,11 +34,16 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added value `ALGO_ORDER_CANCEL` to enum `OrderRejectReason`.
 - Added error code 3050 (`ErrInstrumentsFilterConflict`).
 - Added error code 3051 (`ErrTooManyInstruments`).
+- Added error code 7307 (`ErrOpenInterestCapExceeded`).
 - Added error code 7920 (`ErrAlgoOrderDisabled`).
 - Added error code 7921 (`ErrChaseOrderDisabled`).
 - Added error code 7922 (`ErrChaseOrderStablePerpDisabled`).
 - Added error code 7923 (`ErrAlgoTradingNotEnabled`).
 - Added error code 7924 (`AlgoOrderIDShouldBeEmpty`).
+- Added error code 7925 (`ErrChaseMaxDistanceInvalid`).
+- Added error code 7926 (`ErrMaxAlgoOrdersPerInstrumentExceed`).
+- Added error code 7927 (`ErrMaxAlgoOrdersExceeded`).
+- Added error code 7928 (`ErrAlgoOrderCapacityReached`).
 - Changed the environments section of the contract (review by hand).
 - Changed the transport section of the contract (review by hand).
 - Reworded the descriptions or examples of `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.

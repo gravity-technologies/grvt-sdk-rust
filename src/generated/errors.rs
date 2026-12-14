@@ -654,6 +654,9 @@ pub const DELIST_POSITION_OPEN_BLOCKED: u32 = 7304;
 /// 7306 (HTTP 400): Order creation is temporarily blocked during the corporate action / maintenance window
 pub const MAINTENANCE_CREATE_ORDER_BLOCKED: u32 = 7306;
 
+/// 7307 (HTTP 400): Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders ('reduce_only' as true) are...
+pub const OPEN_INTEREST_CAP_EXCEEDED: u32 = 7307;
+
 /// 7450 (HTTP 400): Add margin failed
 pub const ADD_MARGIN_FAILED: u32 = 7450;
 
@@ -770,6 +773,18 @@ pub const ALGO_TRADING_NOT_ENABLED: u32 = 7923;
 
 /// 7924 (HTTP 400): Algo order ID should be empty when creating an algo order
 pub const ALGO_ORDER_ID_SHOULD_BE_EMPTY: u32 = 7924;
+
+/// 7925 (HTTP 400): Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of the mark price
+pub const CHASE_MAX_DISTANCE_INVALID: u32 = 7925;
+
+/// 7926 (HTTP 400): Max algo orders per instrument and direction exceeded for this account
+pub const MAX_ALGO_ORDERS_PER_INSTRUMENT_EXCEED: u32 = 7926;
+
+/// 7927 (HTTP 429): Max algo orders exceeded for this account
+pub const MAX_ALGO_ORDERS_EXCEEDED: u32 = 7927;
+
+/// 7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later
+pub const ALGO_ORDER_CAPACITY_REACHED: u32 = 7928;
 
 /// Every error code, sorted by code. The core request functions and the client classify errors with it.
 pub static TABLE: ErrorTable = ErrorTable(&[
@@ -988,6 +1003,7 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: DELIST_CREATE_ORDER_BLOCKED, name: "DelistCreateOrderBlocked", status: 400, message: "Order creations have been blocked for this delisted asset.", retryable: false },
     ErrorInfo { code: DELIST_POSITION_OPEN_BLOCKED, name: "DelistPositionOpenBlocked", status: 400, message: "Only position-reducing orders (`reduce_only` as true) allowed for this asset right now.", retryable: false },
     ErrorInfo { code: MAINTENANCE_CREATE_ORDER_BLOCKED, name: "MaintenanceCreateOrderBlocked", status: 400, message: "Order creation is temporarily blocked during the corporate action / maintenance window", retryable: false },
+    ErrorInfo { code: OPEN_INTEREST_CAP_EXCEEDED, name: "OpenInterestCapExceeded", status: 400, message: "Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders (`reduce_only` as true) are allowed until open interest falls back below the cap.", retryable: false },
     ErrorInfo { code: ADD_MARGIN_FAILED, name: "AddMarginFailed", status: 400, message: "Add margin failed", retryable: false },
     ErrorInfo { code: ADD_MARGIN_TO_EMPTY_POSITION, name: "AddMarginToEmptyPosition", status: 400, message: "Add margin to empty position", retryable: false },
     ErrorInfo { code: ADD_MARGIN_TO_NON_ISOLATED_POSITION, name: "AddMarginToNonIsolatedPosition", status: 400, message: "Add margin to non isolated position", retryable: false },
@@ -1027,4 +1043,8 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: CHASE_ORDER_STABLE_PERP_DISABLED, name: "ChaseOrderStablePerpDisabled", status: 503, message: "Chase orders are currently disabled for stable perpetuals", retryable: true },
     ErrorInfo { code: ALGO_TRADING_NOT_ENABLED, name: "AlgoTradingNotEnabled", status: 403, message: "Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order", retryable: false },
     ErrorInfo { code: ALGO_ORDER_ID_SHOULD_BE_EMPTY, name: "AlgoOrderIDShouldBeEmpty", status: 400, message: "Algo order ID should be empty when creating an algo order", retryable: false },
+    ErrorInfo { code: CHASE_MAX_DISTANCE_INVALID, name: "ChaseMaxDistanceInvalid", status: 400, message: "Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of the mark price", retryable: false },
+    ErrorInfo { code: MAX_ALGO_ORDERS_PER_INSTRUMENT_EXCEED, name: "MaxAlgoOrdersPerInstrumentExceed", status: 400, message: "Max algo orders per instrument and direction exceeded for this account", retryable: false },
+    ErrorInfo { code: MAX_ALGO_ORDERS_EXCEEDED, name: "MaxAlgoOrdersExceeded", status: 429, message: "Max algo orders exceeded for this account", retryable: false },
+    ErrorInfo { code: ALGO_ORDER_CAPACITY_REACHED, name: "AlgoOrderCapacityReached", status: 503, message: "Algo orders are temporarily at capacity. Please try again later", retryable: true },
 ]);
