@@ -14909,6 +14909,11 @@
           "description": "the sub-order of a chase algo order was cancelled by a re-price, which replaced it with a new sub-order at an updated price. Whatever it had traded before stays filled"
         },
         {
+          "name": "ALGO_ORDER_CANCEL",
+          "value": 75,
+          "description": "the sub-order of an algo order was cancelled because its algo order ended: it was cancelled, it expired, it was filled, or Gravity cancelled it"
+        },
+        {
           "name": "RFQ_ID_REQUIRES_STABLE_PERP",
           "value": 161,
           "description": "rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product"

@@ -30,6 +30,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added enum `FillType`.
 - Added value `ISOLATED_MARGIN_EXCEEDS_LTV` to enum `OrderRejectReason`.
 - Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
+- Added value `ALGO_ORDER_CANCEL` to enum `OrderRejectReason`.
 - Added error code 3050 (`ErrInstrumentsFilterConflict`).
 - Added error code 3051 (`ErrTooManyInstruments`).
 - Changed the environments section of the contract (review by hand).
