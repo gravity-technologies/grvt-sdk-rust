@@ -1147,7 +1147,8 @@
         7723,
         7724,
         7726,
-        7924
+        7924,
+        7931
       ],
       "signs": {
         "field": "orders[]",
@@ -1240,7 +1241,8 @@
         1008,
         2300,
         2301,
-        3021
+        3021,
+        7931
       ]
     },
     {
@@ -1614,6 +1616,7 @@
         2105,
         2107,
         2108,
+        2109,
         3007
       ],
       "signs": {
@@ -15104,6 +15107,11 @@
           "description": "the sub-order of an algo order was cancelled because its algo order ended: it was cancelled, it expired, it was filled, or Gravity cancelled it"
         },
         {
+          "name": "ALGO_TRADING_NOT_ENABLED",
+          "value": 76,
+          "description": "the algo order was cancelled by Gravity because algo trading is not enabled for the sub account"
+        },
+        {
           "name": "RFQ_ID_REQUIRES_STABLE_PERP",
           "value": 161,
           "description": "rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product"
@@ -16212,6 +16220,13 @@
         "name": "NewLeverageAboveMaximum",
         "status": 400,
         "message": "Attempted to set leverage above maximum",
+        "retryable": false
+      },
+      {
+        "code": 2109,
+        "name": "MarginTypeChangeFailedHasOpenAlgoOrders",
+        "status": 400,
+        "message": "Margin type change failed, has open algo orders for this instrument",
         "retryable": false
       },
       {
@@ -17507,6 +17522,13 @@
         "name": "ErrInvalidAlgoOrderID",
         "status": 400,
         "message": "Either algo order ID or client order ID must be supplied",
+        "retryable": false
+      },
+      {
+        "code": 7931,
+        "name": "ErrCannotCancelAlgoSubOrder",
+        "status": 400,
+        "message": "This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead",
         "retryable": false
       },
       {

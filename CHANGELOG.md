@@ -42,6 +42,8 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added value `ISOLATED_MARGIN_EXCEEDS_LTV` to enum `OrderRejectReason`.
 - Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
 - Added value `ALGO_ORDER_CANCEL` to enum `OrderRejectReason`.
+- Added value `ALGO_TRADING_NOT_ENABLED` to enum `OrderRejectReason`.
+- Added error code 2109 (`MarginTypeChangeFailedHasOpenAlgoOrders`).
 - Added error code 3050 (`ErrInstrumentsFilterConflict`).
 - Added error code 3051 (`ErrTooManyInstruments`).
 - Added error code 7307 (`ErrOpenInterestCapExceeded`).
@@ -55,6 +57,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added error code 7927 (`ErrMaxAlgoOrdersExceeded`).
 - Added error code 7928 (`ErrAlgoOrderCapacityReached`).
 - Added error code 7929 (`ErrInvalidAlgoOrderID`).
+- Added error code 7931 (`ErrCannotCancelAlgoSubOrder`).
 - Added error code 7932 (`AlgoOrderIDShouldBeSupplied`).
 - Changed the environments section of the contract (review by hand).
 - Changed the transport section of the contract (review by hand).

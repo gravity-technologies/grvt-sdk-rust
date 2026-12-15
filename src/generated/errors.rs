@@ -234,6 +234,9 @@ pub const NEW_LEVERAGE_BELOW_MINIMUM: u32 = 2107;
 /// 2108 (HTTP 400): Attempted to set leverage above maximum
 pub const NEW_LEVERAGE_ABOVE_MAXIMUM: u32 = 2108;
 
+/// 2109 (HTTP 400): Margin type change failed, has open algo orders for this instrument
+pub const MARGIN_TYPE_CHANGE_FAILED_HAS_OPEN_ALGO_ORDERS: u32 = 2109;
+
 /// 2110 (HTTP 400): Invalid trigger by
 pub const INVALID_TRIGGER_BY: u32 = 2110;
 
@@ -789,6 +792,9 @@ pub const ALGO_ORDER_CAPACITY_REACHED: u32 = 7928;
 /// 7929 (HTTP 400): Either algo order ID or client order ID must be supplied
 pub const INVALID_ALGO_ORDER_ID: u32 = 7929;
 
+/// 7931 (HTTP 400): This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead
+pub const CANNOT_CANCEL_ALGO_SUB_ORDER: u32 = 7931;
+
 /// 7932 (HTTP 400): Algo order ID should be supplied for algo sub order history
 pub const ALGO_ORDER_ID_SHOULD_BE_SUPPLIED: u32 = 7932;
 
@@ -869,6 +875,7 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: MARGIN_TYPE_CHANGE_FAILED, name: "MarginTypeChangeFailed", status: 400, message: "Margin type change failed", retryable: false },
     ErrorInfo { code: NEW_LEVERAGE_BELOW_MINIMUM, name: "NewLeverageBelowMinimum", status: 400, message: "Attempted to set leverage below minimum", retryable: false },
     ErrorInfo { code: NEW_LEVERAGE_ABOVE_MAXIMUM, name: "NewLeverageAboveMaximum", status: 400, message: "Attempted to set leverage above maximum", retryable: false },
+    ErrorInfo { code: MARGIN_TYPE_CHANGE_FAILED_HAS_OPEN_ALGO_ORDERS, name: "MarginTypeChangeFailedHasOpenAlgoOrders", status: 400, message: "Margin type change failed, has open algo orders for this instrument", retryable: false },
     ErrorInfo { code: INVALID_TRIGGER_BY, name: "InvalidTriggerBy", status: 400, message: "Invalid trigger by", retryable: false },
     ErrorInfo { code: UNSUPPORTED_TRIGGER_BY, name: "UnsupportedTriggerBy", status: 400, message: "Unsupported trigger by", retryable: false },
     ErrorInfo { code: INVALID_TRIGGER_ORDER, name: "InvalidTriggerOrder", status: 400, message: "Invalid trigger order", retryable: false },
@@ -1054,5 +1061,6 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: MAX_ALGO_ORDERS_EXCEEDED, name: "MaxAlgoOrdersExceeded", status: 429, message: "Max algo orders exceeded for this account", retryable: false },
     ErrorInfo { code: ALGO_ORDER_CAPACITY_REACHED, name: "AlgoOrderCapacityReached", status: 503, message: "Algo orders are temporarily at capacity. Please try again later", retryable: true },
     ErrorInfo { code: INVALID_ALGO_ORDER_ID, name: "InvalidAlgoOrderID", status: 400, message: "Either algo order ID or client order ID must be supplied", retryable: false },
+    ErrorInfo { code: CANNOT_CANCEL_ALGO_SUB_ORDER, name: "CannotCancelAlgoSubOrder", status: 400, message: "This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead", retryable: false },
     ErrorInfo { code: ALGO_ORDER_ID_SHOULD_BE_SUPPLIED, name: "AlgoOrderIDShouldBeSupplied", status: 400, message: "Algo order ID should be supplied for algo sub order history", retryable: false },
 ]);
