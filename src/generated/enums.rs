@@ -56,7 +56,7 @@ crate::wire_enum!(AlgoOrderType);
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum AlgoTriggerFilter {
-    /// WITH_TRIGGER - Only algo orders that carry a trigger and wait for it to cross before becoming active
+    /// WITH_TRIGGER - Only algo orders with a trigger set, whether it is still pending or has already triggered
     WithTrigger,
     /// WITHOUT_TRIGGER - Only algo orders that have no trigger and become active on creation
     WithoutTrigger,

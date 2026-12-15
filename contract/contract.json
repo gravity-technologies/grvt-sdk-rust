@@ -474,7 +474,9 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        1014,
+        1015
       ]
     },
     {
@@ -497,7 +499,10 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        1014,
+        1015,
+        7932
       ]
     },
     {
@@ -520,7 +525,8 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        7929
       ]
     },
     {
@@ -606,8 +612,12 @@
         1001,
         1002,
         1003,
+        1004,
         1006,
-        1008
+        1008,
+        1014,
+        1015,
+        3021
       ]
     },
     {
@@ -630,7 +640,8 @@
         1002,
         1003,
         1006,
-        1008
+        1008,
+        1014
       ]
     },
     {
@@ -3616,6 +3627,69 @@
           "optional": true,
           "description": "The cursor to indicate when to start the query from",
           "example": ""
+        },
+        {
+          "name": "kind",
+          "lite": "k",
+          "type": "Kind",
+          "kind": "enum",
+          "json_type": "Kind",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The kind filter to apply. If nil, this defaults to all kinds. Otherwise, only entries matching the filter will be returned",
+          "example": [
+            "PERPETUAL"
+          ]
+        },
+        {
+          "name": "base",
+          "lite": "b",
+          "type": "string",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be returned",
+          "example": [
+            "BTC",
+            "ETH"
+          ]
+        },
+        {
+          "name": "quote",
+          "lite": "q",
+          "type": "string",
+          "kind": "primitive",
+          "json_type": "string",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned",
+          "example": [
+            "USDT",
+            "USDC"
+          ]
+        },
+        {
+          "name": "status",
+          "lite": "s",
+          "type": "OrderStatus",
+          "kind": "enum",
+          "json_type": "OrderStatus",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "all",
+          "description": "The status filter to apply. If nil, this defaults to all statuses. Otherwise, only entries matching the filter will be returned. A page can hold fewer than `limit` entries while `next` is set, as the status of an algo order that is still active is only known after the page is read: keep following `next` until it is empty",
+          "example": [
+            "FILLED",
+            "CANCELLED"
+          ]
         }
       ]
     },
@@ -3646,7 +3720,7 @@
     },
     {
       "name": "ApiAlgoSubOrderHistoryRequest",
-      "description": "Retrieves the terminal sub-orders of an algo order. A sub-order appears once it reaches a terminal state: partially filled and superseded, fully filled, cancelled or rejected. Re-price cancels and rejects are not included.",
+      "description": "Retrieves the terminal sub-orders of an algo order. A sub-order appears once it reaches a terminal state: partially filled and superseded, fully filled, cancelled or rejected. Re-price cancels and rejects are not included.\n\nPagination works as follows:<ul><li>We perform a reverse chronological lookup, starting from the most recent sub-order.</li><li>The lookup is limited to `limit` records. If more data is requested, the response will contain a `next` cursor for you to query the next page.</li><li>If a `cursor` is provided, it will be used to fetch results from that point onwards.</li></ul>",
       "is_root": true,
       "fields": [
         {
@@ -3666,6 +3740,27 @@
           "json_type": "string",
           "description": "The `algo_order_id` whose sub-orders are retrieved",
           "example": "0x1028403"
+        },
+        {
+          "name": "limit",
+          "lite": "l",
+          "type": "uint32",
+          "kind": "primitive",
+          "json_type": "integer",
+          "optional": true,
+          "default": "500",
+          "description": "The limit to query for. Defaults to 500; Max 1000",
+          "example": 500
+        },
+        {
+          "name": "cursor",
+          "lite": "c",
+          "type": "string",
+          "kind": "primitive",
+          "json_type": "string",
+          "optional": true,
+          "description": "The cursor to indicate when to start the query from",
+          "example": ""
         }
       ]
     },
@@ -3682,6 +3777,15 @@
           "array_depth": 1,
           "nullable": true,
           "description": "The sub-orders of the requested algo order"
+        },
+        {
+          "name": "next",
+          "lite": "n",
+          "type": "string",
+          "kind": "primitive",
+          "json_type": "string",
+          "description": "The cursor to indicate when to start the query from",
+          "example": "Qw0918="
         }
       ]
     },
@@ -8563,6 +8667,15 @@
           "json_type": "integer",
           "description": "The number of successful re-prices of this algo order's sub-orders",
           "example": 3
+        },
+        {
+          "name": "last_price",
+          "lite": "lp",
+          "type": "string",
+          "kind": "decimal",
+          "json_type": "string",
+          "description": "The limit price of the latest sub-order placed for this algo order, 0 until the first sub-order is placed",
+          "example": "60000.4"
         }
       ]
     },
@@ -14125,7 +14238,7 @@
         {
           "name": "WITH_TRIGGER",
           "value": 1,
-          "description": "WITH_TRIGGER - Only algo orders that carry a trigger and wait for it to cross before becoming active"
+          "description": "WITH_TRIGGER - Only algo orders with a trigger set, whether it is still pending or has already triggered"
         },
         {
           "name": "WITHOUT_TRIGGER",
@@ -17363,6 +17476,20 @@
         "status": 503,
         "message": "Algo orders are temporarily at capacity. Please try again later",
         "retryable": true
+      },
+      {
+        "code": 7929,
+        "name": "ErrInvalidAlgoOrderID",
+        "status": 400,
+        "message": "Either algo order ID or client order ID must be supplied",
+        "retryable": false
+      },
+      {
+        "code": 7932,
+        "name": "AlgoOrderIDShouldBeSupplied",
+        "status": 400,
+        "message": "Algo order ID should be supplied for algo sub order history",
+        "retryable": false
       }
     ]
   },

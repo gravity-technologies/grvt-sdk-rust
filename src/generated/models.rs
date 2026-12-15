@@ -329,6 +329,18 @@ pub struct ApiAlgoOrderHistoryRequest {
     /// The cursor to indicate when to start the query from
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cursor: Option<String>,
+    /// The kind filter to apply. If nil, this defaults to all kinds. Otherwise, only entries matching the filter will be returned
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Vec<e::Kind>>,
+    /// The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be returned
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base: Option<Vec<String>>,
+    /// The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quote: Option<Vec<String>>,
+    /// The status filter to apply. If nil, this defaults to all statuses. Otherwise, only entries matching the filter will be returned. A page can hold fewer than...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<Vec<e::OrderStatus>>,
 }
 impl ApiAlgoOrderHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -347,6 +359,14 @@ impl ApiAlgoOrderHistoryRequest {
     pub fn with_limit(mut self, v: u32) -> Self { self.limit = Some(v); self }
     /// Set cursor.
     pub fn with_cursor(mut self, v: impl Into<String>) -> Self { self.cursor = Some(v.into()); self }
+    /// Set kind.
+    pub fn with_kind(mut self, v: Vec<e::Kind>) -> Self { self.kind = Some(v); self }
+    /// Set base.
+    pub fn with_base(mut self, v: Vec<String>) -> Self { self.base = Some(v); self }
+    /// Set quote.
+    pub fn with_quote(mut self, v: Vec<String>) -> Self { self.quote = Some(v); self }
+    /// Set status.
+    pub fn with_status(mut self, v: Vec<e::OrderStatus>) -> Self { self.status = Some(v); self }
 }
 
 /// ApiAlgoOrderHistoryResponse.
@@ -376,16 +396,26 @@ pub struct ApiAlgoSubOrderHistoryRequest {
     pub sub_account_id: u64,
     /// The 'algo_order_id' whose sub-orders are retrieved
     pub algo_order_id: String,
+    /// The limit to query for. Defaults to 500; Max 1000
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
+    pub limit: Option<u32>,
+    /// The cursor to indicate when to start the query from
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<String>,
 }
 impl ApiAlgoSubOrderHistoryRequest {
     /// Construct with every required input. Optional fields use with_* setters.
     pub fn new(sub_account_id: u64, algo_order_id: impl Into<String>) -> Self {
-        Self { sub_account_id, algo_order_id: algo_order_id.into() }
+        Self { sub_account_id, algo_order_id: algo_order_id.into(), ..Self::default() }
     }
     /// Set sub_account_id.
     pub fn with_sub_account_id(mut self, v: u64) -> Self { self.sub_account_id = v; self }
     /// Set algo_order_id.
     pub fn with_algo_order_id(mut self, v: impl Into<String>) -> Self { self.algo_order_id = v.into(); self }
+    /// Set limit.
+    pub fn with_limit(mut self, v: u32) -> Self { self.limit = Some(v); self }
+    /// Set cursor.
+    pub fn with_cursor(mut self, v: impl Into<String>) -> Self { self.cursor = Some(v.into()); self }
 }
 
 /// ApiAlgoSubOrderHistoryResponse.
@@ -395,11 +425,16 @@ pub struct ApiAlgoSubOrderHistoryResponse {
     /// The sub-orders of the requested algo order
     #[serde(deserialize_with = "c::required_nullable")]
     pub result: Option<Vec<Order>>,
+    /// The cursor to indicate when to start the query from
+    pub next: String,
 }
 impl ApiAlgoSubOrderHistoryResponse {
     /// Set result.
     pub fn with_result(mut self, v: Vec<Order>) -> Self { self.result = Some(v); self }
+    /// Set next.
+    pub fn with_next(mut self, v: impl Into<String>) -> Self { self.next = v.into(); self }
 }
+impl crate::pagination::Page for ApiAlgoSubOrderHistoryResponse { fn next_cursor(&self) -> Option<&str> { Some(self.next.as_str()) } }
 
 /// ApiAuthorizedBuilder.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3453,14 +3488,19 @@ pub struct ChaseOrderState {
     /// The number of successful re-prices of this algo order's sub-orders
     #[serde(with = "c::required_num")]
     pub reprice_count: u32,
+    /// The limit price of the latest sub-order placed for this algo order, 0 until the first sub-order is placed
+    #[serde(with = "c::required_decimal")]
+    pub last_price: rust_decimal::Decimal,
 }
 impl ChaseOrderState {
     /// Construct with every required input. Optional fields use with_* setters.
-    pub fn new(reprice_count: u32) -> Self {
-        Self { reprice_count }
+    pub fn new(reprice_count: u32, last_price: rust_decimal::Decimal) -> Self {
+        Self { reprice_count, last_price }
     }
     /// Set reprice_count.
     pub fn with_reprice_count(mut self, v: u32) -> Self { self.reprice_count = v; self }
+    /// Set last_price.
+    pub fn with_last_price(mut self, v: rust_decimal::Decimal) -> Self { self.last_price = v; self }
 }
 
 /// ClientTier.
@@ -6769,11 +6809,16 @@ pub struct ApiAlgoSubOrderHistoryResponseInput {
     /// The sub-orders of the requested algo order
     #[serde(deserialize_with = "c::required_nullable")]
     pub result: Option<Vec<OrderInput>>,
+    /// The cursor to indicate when to start the query from
+    pub next: String,
 }
 impl ApiAlgoSubOrderHistoryResponseInput {
     /// Set result.
     pub fn with_result(mut self, v: Vec<OrderInput>) -> Self { self.result = Some(v); self }
+    /// Set next.
+    pub fn with_next(mut self, v: impl Into<String>) -> Self { self.next = v.into(); self }
 }
+impl crate::pagination::Page for ApiAlgoSubOrderHistoryResponseInput { fn next_cursor(&self) -> Option<&str> { Some(self.next.as_str()) } }
 
 /// Bulk create, cancel, or cancel-replace orders for a single subaccount.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

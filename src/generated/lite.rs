@@ -161,6 +161,14 @@ struct ApiAlgoOrderHistoryRequest {
     limit: Option<u32>,
     #[serde(rename = "c", default, skip_serializing_if = "Option::is_none")]
     cursor: Option<String>,
+    #[serde(rename = "k", default, skip_serializing_if = "Option::is_none")]
+    kind: Option<Vec<e::Kind>>,
+    #[serde(rename = "b", default, skip_serializing_if = "Option::is_none")]
+    base: Option<Vec<String>>,
+    #[serde(rename = "q", default, skip_serializing_if = "Option::is_none")]
+    quote: Option<Vec<String>>,
+    #[serde(rename = "s", default, skip_serializing_if = "Option::is_none")]
+    status: Option<Vec<e::OrderStatus>>,
 }
 crate::lite_codec!(m::ApiAlgoOrderHistoryRequest, ApiAlgoOrderHistoryRequest, encode);
 
@@ -181,6 +189,10 @@ struct ApiAlgoSubOrderHistoryRequest {
     sub_account_id: u64,
     #[serde(rename = "ao")]
     algo_order_id: String,
+    #[serde(rename = "l", default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
+    limit: Option<u32>,
+    #[serde(rename = "c", default, skip_serializing_if = "Option::is_none")]
+    cursor: Option<String>,
 }
 crate::lite_codec!(m::ApiAlgoSubOrderHistoryRequest, ApiAlgoSubOrderHistoryRequest, encode);
 
@@ -189,6 +201,8 @@ crate::lite_codec!(m::ApiAlgoSubOrderHistoryRequest, ApiAlgoSubOrderHistoryReque
 struct ApiAlgoSubOrderHistoryResponse {
     #[serde(rename = "r", with = "l::nested")]
     result: Option<Vec<m::Order>>,
+    #[serde(rename = "n")]
+    next: String,
 }
 crate::lite_codec!(m::ApiAlgoSubOrderHistoryResponse, ApiAlgoSubOrderHistoryResponse, decode);
 
@@ -1554,6 +1568,8 @@ crate::lite_codec!(m::ChaseAlgoOrderMetadata, ChaseAlgoOrderMetadata, encode, de
 struct ChaseOrderState {
     #[serde(rename = "rc", with = "c::required_num")]
     reprice_count: u32,
+    #[serde(rename = "lp", with = "c::required_decimal")]
+    last_price: rust_decimal::Decimal,
 }
 crate::lite_codec!(m::ChaseOrderState, ChaseOrderState, encode, decode);
 

@@ -15,9 +15,17 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 ### Unreleased breaking changes
 
 - Removed field `AlgoOrderState.trigger_time` (request and response).
+- Added required field `ChaseOrderState.last_price` (request and response).
 
 ### Other unreleased changes
 
+- Added optional field `ApiAlgoOrderHistoryRequest.kind` (request).
+- Added optional field `ApiAlgoOrderHistoryRequest.base` (request).
+- Added optional field `ApiAlgoOrderHistoryRequest.quote` (request).
+- Added optional field `ApiAlgoOrderHistoryRequest.status` (request).
+- Added optional field `ApiAlgoSubOrderHistoryRequest.limit` (request).
+- Added optional field `ApiAlgoSubOrderHistoryRequest.cursor` (request).
+- Added required field `ApiAlgoSubOrderHistoryResponse.next` (response).
 - Added optional field `ApiCancelAllOrdersRequest.instruments` (request).
 - Added optional field `ApiFillHistoryRequest.instruments` (request).
 - Added optional field `ApiFundingPaymentHistoryRequest.instruments` (request).
@@ -44,9 +52,11 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added error code 7926 (`ErrMaxAlgoOrdersPerInstrumentExceed`).
 - Added error code 7927 (`ErrMaxAlgoOrdersExceeded`).
 - Added error code 7928 (`ErrAlgoOrderCapacityReached`).
+- Added error code 7929 (`ErrInvalidAlgoOrderID`).
+- Added error code 7932 (`AlgoOrderIDShouldBeSupplied`).
 - Changed the environments section of the contract (review by hand).
 - Changed the transport section of the contract (review by hand).
-- Reworded the descriptions or examples of `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
+- Reworded the descriptions or examples of `AlgoTriggerFilter.WITH_TRIGGER`, `ApiAlgoSubOrderHistoryRequest`, `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
 
 ## 0.1.0 (2026-11-04)
 

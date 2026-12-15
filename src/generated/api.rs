@@ -749,6 +749,34 @@ impl<Resp> RpcCall<'_, m::ApiAlgoOrderHistoryRequest, Resp> {
         if let Some(fields) = &mut self.provided { fields.insert("cursor"); }
         self
     }
+
+    /// The kind filter to apply. If nil, this defaults to all kinds. Otherwise, only entries matching the filter will be returned
+    pub fn kind(mut self, v: Vec<e::Kind>) -> Self {
+        self.req.kind = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("kind"); }
+        self
+    }
+
+    /// The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be returned
+    pub fn base(mut self, v: Vec<String>) -> Self {
+        self.req.base = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("base"); }
+        self
+    }
+
+    /// The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned
+    pub fn quote(mut self, v: Vec<String>) -> Self {
+        self.req.quote = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("quote"); }
+        self
+    }
+
+    /// The status filter to apply. If nil, this defaults to all statuses. Otherwise, only entries matching the filter will be returned. A page can hold fewer than...
+    pub fn status(mut self, v: Vec<e::OrderStatus>) -> Self {
+        self.req.status = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("status"); }
+        self
+    }
 }
 
 impl<Resp> RpcCall<'_, m::ApiAlgoSubOrderHistoryRequest, Resp> {
@@ -763,6 +791,20 @@ impl<Resp> RpcCall<'_, m::ApiAlgoSubOrderHistoryRequest, Resp> {
     pub fn algo_order_id(mut self, v: impl Into<String>) -> Self {
         self.req.algo_order_id = v.into();
         if let Some(fields) = &mut self.provided { fields.insert("algo_order_id"); }
+        self
+    }
+
+    /// The limit to query for. Defaults to 500; Max 1000
+    pub fn limit(mut self, v: u32) -> Self {
+        self.req.limit = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("limit"); }
+        self
+    }
+
+    /// The cursor to indicate when to start the query from
+    pub fn cursor(mut self, v: impl Into<String>) -> Self {
+        self.req.cursor = Some(v.into());
+        if let Some(fields) = &mut self.provided { fields.insert("cursor"); }
         self
     }
 }

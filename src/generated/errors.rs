@@ -786,6 +786,12 @@ pub const MAX_ALGO_ORDERS_EXCEEDED: u32 = 7927;
 /// 7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later
 pub const ALGO_ORDER_CAPACITY_REACHED: u32 = 7928;
 
+/// 7929 (HTTP 400): Either algo order ID or client order ID must be supplied
+pub const INVALID_ALGO_ORDER_ID: u32 = 7929;
+
+/// 7932 (HTTP 400): Algo order ID should be supplied for algo sub order history
+pub const ALGO_ORDER_ID_SHOULD_BE_SUPPLIED: u32 = 7932;
+
 /// Every error code, sorted by code. The core request functions and the client classify errors with it.
 pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: UNAUTHORIZED, name: "Unauthorized", status: 401, message: "You need to authenticate prior to using this functionality", retryable: false },
@@ -1047,4 +1053,6 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: MAX_ALGO_ORDERS_PER_INSTRUMENT_EXCEED, name: "MaxAlgoOrdersPerInstrumentExceed", status: 400, message: "Max algo orders per instrument and direction exceeded for this account", retryable: false },
     ErrorInfo { code: MAX_ALGO_ORDERS_EXCEEDED, name: "MaxAlgoOrdersExceeded", status: 429, message: "Max algo orders exceeded for this account", retryable: false },
     ErrorInfo { code: ALGO_ORDER_CAPACITY_REACHED, name: "AlgoOrderCapacityReached", status: 503, message: "Algo orders are temporarily at capacity. Please try again later", retryable: true },
+    ErrorInfo { code: INVALID_ALGO_ORDER_ID, name: "InvalidAlgoOrderID", status: 400, message: "Either algo order ID or client order ID must be supplied", retryable: false },
+    ErrorInfo { code: ALGO_ORDER_ID_SHOULD_BE_SUPPLIED, name: "AlgoOrderIDShouldBeSupplied", status: 400, message: "Algo order ID should be supplied for algo sub order history", retryable: false },
 ]);
