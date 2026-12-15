@@ -1751,6 +1751,8 @@ struct FundingPayment {
     amount: rust_decimal::Decimal,
     #[serde(rename = "ti", with = "c::required_u64")]
     tx_id: u64,
+    #[serde(rename = "ft")]
+    funding_type: e::FundingType,
 }
 crate::lite_codec!(m::FundingPayment, FundingPayment, decode);
 

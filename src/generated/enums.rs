@@ -812,6 +812,57 @@ impl WireEnum for FundingRateAggregationType {
 
 crate::wire_enum!(FundingRateAggregationType);
 
+/// Kind of a funding payment record
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum FundingType {
+    /// Regular funding for the funding interval
+    Regular,
+    /// Special funding, as Binance names it: a cash dividend, longs receive it, shorts pay it
+    Special,
+    /// A value this SDK version does not know.
+    Unknown(String),
+}
+
+impl Default for FundingType { fn default() -> Self { Self::Unknown(String::new()) } }
+impl FundingType {
+    /// Every value this SDK knows.
+    pub const ALL: &'static [FundingType] = &[Self::Regular, Self::Special];
+
+    /// The wire value, e.g. "REGULAR".
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Regular => "REGULAR",
+            Self::Special => "SPECIAL",
+            Self::Unknown(s) => s,
+        }
+    }
+
+    pub fn from_wire(s: &str) -> Self {
+        match s {
+            "REGULAR" => Self::Regular,
+            "SPECIAL" => Self::Special,
+            _ => Self::Unknown(s.to_owned()),
+        }
+    }
+}
+
+impl WireEnum for FundingType {
+    fn wire_name(&self) -> &str {
+        self.as_str()
+    }
+
+    fn code(&self) -> Option<i64> {
+        match self {
+            Self::Regular => Some(1),
+            Self::Special => Some(2),
+            Self::Unknown(_) => None,
+        }
+    }
+}
+
+crate::wire_enum!(FundingType);
+
 /// InstrumentSettlementPeriod.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]

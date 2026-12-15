@@ -3866,6 +3866,8 @@ pub struct FundingPayment {
     /// The transaction ID of the funding payment.
     #[serde(with = "c::required_u64")]
     pub tx_id: u64,
+    /// REGULAR for interval funding; SPECIAL for a cash dividend settled through funding, as Binance's special funding fee.
+    pub funding_type: e::FundingType,
 }
 impl FundingPayment {
     /// Set event_time.
@@ -3880,6 +3882,8 @@ impl FundingPayment {
     pub fn with_amount(mut self, v: rust_decimal::Decimal) -> Self { self.amount = v; self }
     /// Set tx_id.
     pub fn with_tx_id(mut self, v: u64) -> Self { self.tx_id = v; self }
+    /// Set funding_type.
+    pub fn with_funding_type(mut self, v: e::FundingType) -> Self { self.funding_type = v; self }
 }
 
 /// Supported assets for a futures wallet mode

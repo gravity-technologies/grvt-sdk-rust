@@ -35,8 +35,10 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added optional field `ClientTier.algo_chase_bbo_fee` (response).
 - Added type `EdgeWalletLoginError`.
 - Added optional field `Fill.fill_type` (response).
+- Added required field `FundingPayment.funding_type` (response).
 - Added optional field `SubAccount.ltv` (response).
 - Added enum `FillType`.
+- Added enum `FundingType`.
 - Added value `ISOLATED_MARGIN_EXCEEDS_LTV` to enum `OrderRejectReason`.
 - Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
 - Added value `ALGO_ORDER_CANCEL` to enum `OrderRejectReason`.

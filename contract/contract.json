@@ -9337,6 +9337,15 @@
           "json_type": "string",
           "description": "The transaction ID of the funding payment.\nFunding payments can be triggered by a trade, transfer, or liquidation.\nThe `tx_id` will match the corresponding `trade_id` or `tx_id`.",
           "example": "209358"
+        },
+        {
+          "name": "funding_type",
+          "lite": "ft",
+          "type": "FundingType",
+          "kind": "enum",
+          "json_type": "FundingType",
+          "description": "REGULAR for interval funding; SPECIAL for a cash dividend settled through funding, as Binance's special funding fee.\nRows written before this field read UNSPECIFIED and are regular.",
+          "example": "REGULAR"
         }
       ]
     },
@@ -14600,6 +14609,22 @@
           "name": "EIGHT_HOURLY",
           "value": 4,
           "description": "Returns one record for eight hours -- normalizes all funding rates to 8h durations, so `fundingRate`  value is cumulative and can exceed a funding interval's configured cap / floor."
+        }
+      ]
+    },
+    {
+      "name": "FundingType",
+      "description": "Kind of a funding payment record",
+      "values": [
+        {
+          "name": "REGULAR",
+          "value": 1,
+          "description": "Regular funding for the funding interval"
+        },
+        {
+          "name": "SPECIAL",
+          "value": 2,
+          "description": "Special funding, as Binance names it: a cash dividend, longs receive it, shorts pay it"
         }
       ]
     },
