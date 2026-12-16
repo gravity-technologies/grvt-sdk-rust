@@ -44,6 +44,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added value `ORDER_REPRICED` to enum `OrderRejectReason`.
 - Added value `ALGO_ORDER_CANCEL` to enum `OrderRejectReason`.
 - Added value `ALGO_TRADING_NOT_ENABLED` to enum `OrderRejectReason`.
+- Added error code 2022 (`OrderPriceTooLarge`).
 - Added error code 2068 (`OrderSizeTooLarge`).
 - Added error code 2109 (`MarginTypeChangeFailedHasOpenAlgoOrders`).
 - Added error code 3050 (`ErrInstrumentsFilterConflict`).

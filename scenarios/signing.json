@@ -3554,7 +3554,7 @@
     },
     {
       "name": "large_on_grid",
-      "description": "Price 18446744073.7: the largest 0.1 tick that fits uint64 at 9 decimals.",
+      "description": "Price 9223372036.8: the largest 0.1 tick that fits int64 at 9 decimals (the gateway rejects larger prices as too large).",
       "instruments": [
         {
           "instrument": "BTC_USDT_Perp",
@@ -3574,7 +3574,7 @@
           {
             "instrument": "BTC_USDT_Perp",
             "size": "1",
-            "limit_price": "18446744073.7",
+            "limit_price": "9223372036.8",
             "is_buying_asset": true
           }
         ],
@@ -3590,7 +3590,7 @@
     },
     {
       "name": "large_off_grid",
-      "description": "Price at the uint64 limit: the upper neighbour no longer fits uint64 and is still reported exactly.",
+      "description": "Price at the int64 limit: the upper neighbour no longer fits int64 and is still reported exactly.",
       "instruments": [
         {
           "instrument": "BTC_USDT_Perp",
@@ -3610,7 +3610,7 @@
           {
             "instrument": "BTC_USDT_Perp",
             "size": "1",
-            "limit_price": "18446744073.709551615",
+            "limit_price": "9223372036.854775807",
             "is_buying_asset": true
           }
         ],
@@ -3625,14 +3625,14 @@
         "field": "limit_price",
         "check": "multiple_of",
         "limit": "tick_size",
-        "value": "18446744073.709551615",
+        "value": "9223372036.854775807",
         "limit_value": "0.1",
         "nearest": [
-          "18446744073.7",
-          "18446744073.8"
+          "9223372036.8",
+          "9223372036.9"
         ],
         "server_code": 2064,
-        "message": "BTC_USDT_Perp: limit_price 18446744073.709551615 isn't a multiple of tick_size 0.1 (nearest: 18446744073.7 or 18446744073.8)"
+        "message": "BTC_USDT_Perp: limit_price 9223372036.854775807 isn't a multiple of tick_size 0.1 (nearest: 9223372036.8 or 9223372036.9)"
       },
       "server": {
         "code": 2064,

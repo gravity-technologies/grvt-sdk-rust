@@ -138,6 +138,9 @@ pub const MARKET_ORDER_WITH_LIMIT_PRICE: u32 = 2020;
 /// 2021 (HTTP 400): Limit Order must always be supplied with a limit price
 pub const LIMIT_ORDER_WITHOUT_LIMIT_PRICE: u32 = 2021;
 
+/// 2022 (HTTP 400): Order price too large
+pub const ORDER_PRICE_TOO_LARGE: u32 = 2022;
+
 /// 2030 (HTTP 400): Orderbook Orders must have a TimeInForce of GTT/IOC/FOK
 pub const INVALID_TIME_IN_FORCE_ORDERBOOK: u32 = 2030;
 
@@ -846,6 +849,7 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: CLIENT_ORDER_ID_REPEATS, name: "ClientOrderIDRepeats", status: 400, message: "Client Order ID repeats with the last order", retryable: false },
     ErrorInfo { code: MARKET_ORDER_WITH_LIMIT_PRICE, name: "MarketOrderWithLimitPrice", status: 400, message: "Market Order must always be supplied without a limit price", retryable: false },
     ErrorInfo { code: LIMIT_ORDER_WITHOUT_LIMIT_PRICE, name: "LimitOrderWithoutLimitPrice", status: 400, message: "Limit Order must always be supplied with a limit price", retryable: false },
+    ErrorInfo { code: ORDER_PRICE_TOO_LARGE, name: "OrderPriceTooLarge", status: 400, message: "Order price too large", retryable: false },
     ErrorInfo { code: INVALID_TIME_IN_FORCE_ORDERBOOK, name: "InvalidTimeInForceOrderbook", status: 400, message: "Orderbook Orders must have a TimeInForce of GTT/IOC/FOK", retryable: false },
     ErrorInfo { code: INVALID_TIME_IN_FORCE_RFQ, name: "InvalidTimeInForceRFQ", status: 400, message: "RFQ Orders must have a TimeInForce of GTT/AON/IOC/FOK", retryable: false },
     ErrorInfo { code: POST_ONLY_WHEN_TAKER_ORDER, name: "PostOnlyWhenTakerOrder", status: 400, message: "Post Only can only be set to true for GTT/AON orders", retryable: false },
