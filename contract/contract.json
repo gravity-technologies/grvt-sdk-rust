@@ -9219,6 +9219,16 @@
           "optional": true,
           "description": "The kind of fill: a normal trade, a liquidation, or a settlement against GRVT",
           "example": "TRADE"
+        },
+        {
+          "name": "algo_order_id",
+          "lite": "ao",
+          "type": "uint128",
+          "kind": "primitive",
+          "json_type": "string",
+          "optional": true,
+          "description": "The algo order this fill's order is a sub-order of. Only set for algo sub-order fills; unset otherwise",
+          "example": "0x10000101000203040506"
         }
       ]
     },

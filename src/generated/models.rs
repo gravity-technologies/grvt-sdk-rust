@@ -3746,6 +3746,9 @@ pub struct Fill {
     /// The kind of fill: a normal trade, a liquidation, or a settlement against GRVT
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fill_type: Option<e::FillType>,
+    /// The algo order this fill's order is a sub-order of. Only set for algo sub-order fills; unset otherwise
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub algo_order_id: Option<String>,
 }
 impl Fill {
     /// Set event_time.
@@ -3808,6 +3811,8 @@ impl Fill {
     pub fn with_counterparty_type(mut self, v: e::RfqCounterpartyType) -> Self { self.counterparty_type = Some(v); self }
     /// Set fill_type.
     pub fn with_fill_type(mut self, v: e::FillType) -> Self { self.fill_type = Some(v); self }
+    /// Set algo_order_id.
+    pub fn with_algo_order_id(mut self, v: impl Into<String>) -> Self { self.algo_order_id = Some(v.into()); self }
 }
 
 /// The funding account summary, that reports the total equity and spot balances of a funding (main) account

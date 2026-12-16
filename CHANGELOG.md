@@ -35,6 +35,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added optional field `ClientTier.algo_chase_bbo_fee` (response).
 - Added type `EdgeWalletLoginError`.
 - Added optional field `Fill.fill_type` (response).
+- Added optional field `Fill.algo_order_id` (response).
 - Added required field `FundingPayment.funding_type` (response).
 - Added optional field `SubAccount.ltv` (response).
 - Added enum `FillType`.

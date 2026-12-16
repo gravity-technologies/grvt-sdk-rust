@@ -1715,6 +1715,8 @@ struct Fill {
     counterparty_type: Option<e::RfqCounterpartyType>,
     #[serde(rename = "ft", default, skip_serializing_if = "Option::is_none")]
     fill_type: Option<e::FillType>,
+    #[serde(rename = "ao", default, skip_serializing_if = "Option::is_none")]
+    algo_order_id: Option<String>,
 }
 crate::lite_codec!(m::Fill, Fill, decode);
 
