@@ -562,6 +562,7 @@
         2065,
         2066,
         2067,
+        2068,
         2080,
         2081,
         2083,
@@ -1082,6 +1083,7 @@
         2065,
         2066,
         2067,
+        2068,
         2070,
         2080,
         2081,
@@ -1300,6 +1302,7 @@
         2065,
         2066,
         2067,
+        2068,
         2070,
         2080,
         2081,
@@ -16118,6 +16121,13 @@
         "name": "PositionClosingNotionalBelowMinimum",
         "status": 400,
         "message": "Order below minimum notional. Please try reducing your position again with a higher price or size.",
+        "retryable": false
+      },
+      {
+        "code": 2068,
+        "name": "OrderSizeTooLarge",
+        "status": 400,
+        "message": "Order size too large",
         "retryable": false
       },
       {

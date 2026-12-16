@@ -186,6 +186,9 @@ pub const NOTIONAL_BELOW_MINIMUM: u32 = 2066;
 /// 2067 (HTTP 400): Order below minimum notional. Please try reducing your position again with a higher price or size.
 pub const POSITION_CLOSING_NOTIONAL_BELOW_MINIMUM: u32 = 2067;
 
+/// 2068 (HTTP 400): Order size too large
+pub const ORDER_SIZE_TOO_LARGE: u32 = 2068;
+
 /// 2070 (HTTP 400): Liquidation Order is not supported
 pub const LIQUIDATION_ORDER_NOT_SUPPORTED: u32 = 2070;
 
@@ -859,6 +862,7 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: INVALID_CONTRACT_GRAIN_SIZE, name: "InvalidContractGrainSize", status: 400, message: "Order size too granular", retryable: false },
     ErrorInfo { code: NOTIONAL_BELOW_MINIMUM, name: "NotionalBelowMinimum", status: 400, message: "Order below minimum notional. Please try again with a higher price or size.", retryable: false },
     ErrorInfo { code: POSITION_CLOSING_NOTIONAL_BELOW_MINIMUM, name: "PositionClosingNotionalBelowMinimum", status: 400, message: "Order below minimum notional. Please try reducing your position again with a higher price or size.", retryable: false },
+    ErrorInfo { code: ORDER_SIZE_TOO_LARGE, name: "OrderSizeTooLarge", status: 400, message: "Order size too large", retryable: false },
     ErrorInfo { code: LIQUIDATION_ORDER_NOT_SUPPORTED, name: "LiquidationOrderNotSupported", status: 400, message: "Liquidation Order is not supported", retryable: false },
     ErrorInfo { code: INSUFFICIENT_MARGIN, name: "InsufficientMargin", status: 400, message: "Insufficient margin to create order", retryable: false },
     ErrorInfo { code: MAXIMUM_POSITION_SIZE_EXCEEDED, name: "MaximumPositionSizeExceeded", status: 400, message: "Order Fill would result in exceeding maximum position size", retryable: false },
