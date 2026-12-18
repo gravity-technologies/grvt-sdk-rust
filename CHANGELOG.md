@@ -49,6 +49,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added error code 2109 (`MarginTypeChangeFailedHasOpenAlgoOrders`).
 - Added error code 3050 (`ErrInstrumentsFilterConflict`).
 - Added error code 3051 (`ErrTooManyInstruments`).
+- Added error code 7041 (`ErrVaultAmountInvalid`).
 - Added error code 7307 (`ErrOpenInterestCapExceeded`).
 - Added error code 7920 (`ErrAlgoOrderDisabled`).
 - Added error code 7921 (`ErrChaseOrderDisabled`).

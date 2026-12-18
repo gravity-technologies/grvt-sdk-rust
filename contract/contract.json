@@ -2088,7 +2088,8 @@
         2008,
         7000,
         7005,
-        7006
+        7006,
+        7041
       ],
       "signs": {
         "field": "",
@@ -2181,6 +2182,7 @@
         7027,
         7028,
         7035,
+        7041,
         7101,
         7102,
         7801,
@@ -2298,6 +2300,7 @@
         7017,
         7019,
         7027,
+        7041,
         7801,
         7802,
         7803,
@@ -17174,6 +17177,13 @@
         "name": "ErrVaultInvestSourceNeedsSpotTransfers",
         "status": 400,
         "message": "Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can pay this investment.",
+        "retryable": false
+      },
+      {
+        "code": 7041,
+        "name": "ErrVaultAmountInvalid",
+        "status": 400,
+        "message": "The vault invest or redeem amount is invalid.",
         "retryable": false
       },
       {

@@ -636,6 +636,9 @@ pub const VAULT_INVEST_ALREADY_EXECUTED: u32 = 7028;
 /// 7035 (HTTP 400): Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can pay this investment.
 pub const VAULT_INVEST_SOURCE_NEEDS_SPOT_TRANSFERS: u32 = 7035;
 
+/// 7041 (HTTP 400): The vault invest or redeem amount is invalid.
+pub const VAULT_AMOUNT_INVALID: u32 = 7041;
+
 /// 7100 (HTTP 500): Unknown transaction type
 pub const UNKNOWN_TRANSACTION_TYPE: u32 = 7100;
 
@@ -1015,6 +1018,7 @@ pub static TABLE: ErrorTable = ErrorTable(&[
     ErrorInfo { code: VAULT_CONVERSION_ZERO_OUTPUT, name: "VaultConversionZeroOutput", status: 400, message: "The conversion would pay out nothing: the exchange rate or the amount is too small.", retryable: false },
     ErrorInfo { code: VAULT_INVEST_ALREADY_EXECUTED, name: "VaultInvestAlreadyExecuted", status: 400, message: "This signed vault investment has already been executed. Sign a new one to invest again.", retryable: false },
     ErrorInfo { code: VAULT_INVEST_SOURCE_NEEDS_SPOT_TRANSFERS, name: "VaultInvestSourceNeedsSpotTransfers", status: 400, message: "Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can pay this investment.", retryable: false },
+    ErrorInfo { code: VAULT_AMOUNT_INVALID, name: "VaultAmountInvalid", status: 400, message: "The vault invest or redeem amount is invalid.", retryable: false },
     ErrorInfo { code: UNKNOWN_TRANSACTION_TYPE, name: "UnknownTransactionType", status: 500, message: "Unknown transaction type", retryable: false },
     ErrorInfo { code: TRANSFER_ACCOUNT_NOT_FOUND, name: "TransferAccountNotFound", status: 400, message: "Transfer account not found", retryable: false },
     ErrorInfo { code: TRANSFER_SUB_ACCOUNT_NOT_FOUND, name: "TransferSubAccountNotFound", status: 400, message: "Transfer sub-account not found", retryable: false },
