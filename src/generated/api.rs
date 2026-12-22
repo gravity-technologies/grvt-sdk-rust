@@ -1839,6 +1839,13 @@ impl<Resp> RpcCall<'_, m::ApiFundingRateRequest, Resp> {
         if let Some(fields) = &mut self.provided { fields.insert("agg_type"); }
         self
     }
+
+    /// Which funding records to return, newest first in one list. Defaults to REGULAR. SPECIAL (dividends) has no aggregation, so it is only allowed with...
+    pub fn funding_types(mut self, v: Vec<e::FundingType>) -> Self {
+        self.req.funding_types = Some(v);
+        if let Some(fields) = &mut self.provided { fields.insert("funding_types"); }
+        self
+    }
 }
 
 impl<Resp> RpcCall<'_, m::ApiGetSubAccountCollateralPreferenceRequest, Resp> {

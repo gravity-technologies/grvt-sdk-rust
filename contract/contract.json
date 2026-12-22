@@ -5037,6 +5037,15 @@
           "optional": true,
           "description": "Stable perps only: days of funding the charge covered, 3 on the triple day, else 1. Absent for other kinds.",
           "example": 1
+        },
+        {
+          "name": "funding_type",
+          "lite": "ft1",
+          "type": "FundingType",
+          "kind": "enum",
+          "json_type": "FundingType",
+          "description": "REGULAR for the funding interval's rate; SPECIAL for a special funding (a dividend). Per unit, a SPECIAL row pays `funding_rate / 100 x mark_price`, signed like regular funding: positive means longs pay shorts, so a dividend's negative rate means longs receive and shorts pay. `funding_interval_hours` and `funding_rate_8h_avg` are 0 on SPECIAL rows.",
+          "example": "REGULAR"
         }
       ]
     },
@@ -5107,6 +5116,22 @@
           "default": "FUNDING_INTERVAL",
           "description": "Aggregation method for historical funding rate observations. Defaults to using the instrument-specific funding interval.",
           "example": "FUNDING_INTERVAL"
+        },
+        {
+          "name": "funding_types",
+          "lite": "ft",
+          "type": "FundingType",
+          "kind": "enum",
+          "json_type": "FundingType",
+          "array_depth": 1,
+          "optional": true,
+          "nullable": true,
+          "default": "['REGULAR']",
+          "description": "Which funding records to return, newest first in one list. Defaults to REGULAR. SPECIAL (dividends) has no aggregation, so it is only allowed with FUNDING_INTERVAL.",
+          "example": [
+            "REGULAR",
+            "SPECIAL"
+          ]
         }
       ]
     },
@@ -14636,7 +14661,7 @@
     },
     {
       "name": "FundingType",
-      "description": "Kind of a funding payment record",
+      "description": "Kind of a funding record: regular funding, or special funding (a dividend)",
       "values": [
         {
           "name": "REGULAR",

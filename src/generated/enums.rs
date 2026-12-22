@@ -812,7 +812,7 @@ impl WireEnum for FundingRateAggregationType {
 
 crate::wire_enum!(FundingRateAggregationType);
 
-/// Kind of a funding payment record
+/// Kind of a funding record: regular funding, or special funding (a dividend)
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum FundingType {

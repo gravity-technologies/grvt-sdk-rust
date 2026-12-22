@@ -1164,6 +1164,8 @@ pub struct ApiFundingRate {
     /// Stable perps only: days of funding the charge covered, 3 on the triple day, else 1. Absent for other kinds.
     #[serde(default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
     pub funding_multiplier: Option<u8>,
+    /// REGULAR for the funding interval's rate; SPECIAL for a special funding (a dividend). Per unit, a SPECIAL row pays 'funding_rate / 100 x mark_price', signed...
+    pub funding_type: e::FundingType,
 }
 impl ApiFundingRate {
     /// Set instrument.
@@ -1184,6 +1186,8 @@ impl ApiFundingRate {
     pub fn with_funding_rate_short_apr_pct(mut self, v: rust_decimal::Decimal) -> Self { self.funding_rate_short_apr_pct = Some(v); self }
     /// Set funding_multiplier.
     pub fn with_funding_multiplier(mut self, v: u8) -> Self { self.funding_multiplier = Some(v); self }
+    /// Set funding_type.
+    pub fn with_funding_type(mut self, v: e::FundingType) -> Self { self.funding_type = v; self }
 }
 
 /// Lookup the historical funding rate of a perpetual future.
@@ -1207,6 +1211,9 @@ pub struct ApiFundingRateRequest {
     /// Aggregation method for historical funding rate observations. Defaults to using the instrument-specific funding interval.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub agg_type: Option<e::FundingRateAggregationType>,
+    /// Which funding records to return, newest first in one list. Defaults to REGULAR. SPECIAL (dividends) has no aggregation, so it is only allowed with...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub funding_types: Option<Vec<e::FundingType>>,
 }
 impl ApiFundingRateRequest {
     /// Construct with every required input. Optional fields use with_* setters.
@@ -1225,6 +1232,8 @@ impl ApiFundingRateRequest {
     pub fn with_cursor(mut self, v: impl Into<String>) -> Self { self.cursor = Some(v.into()); self }
     /// Set agg_type.
     pub fn with_agg_type(mut self, v: e::FundingRateAggregationType) -> Self { self.agg_type = Some(v); self }
+    /// Set funding_types.
+    pub fn with_funding_types(mut self, v: Vec<e::FundingType>) -> Self { self.funding_types = Some(v); self }
 }
 
 /// ApiFundingRateResponse.

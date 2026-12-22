@@ -539,6 +539,8 @@ struct ApiFundingRate {
     funding_rate_short_apr_pct: Option<rust_decimal::Decimal>,
     #[serde(rename = "fm", default, skip_serializing_if = "Option::is_none", with = "c::opt_num")]
     funding_multiplier: Option<u8>,
+    #[serde(rename = "ft1")]
+    funding_type: e::FundingType,
 }
 crate::lite_codec!(m::ApiFundingRate, ApiFundingRate, decode);
 
@@ -557,6 +559,8 @@ struct ApiFundingRateRequest {
     cursor: Option<String>,
     #[serde(rename = "at", default, skip_serializing_if = "Option::is_none")]
     agg_type: Option<e::FundingRateAggregationType>,
+    #[serde(rename = "ft", default, skip_serializing_if = "Option::is_none")]
+    funding_types: Option<Vec<e::FundingType>>,
 }
 crate::lite_codec!(m::ApiFundingRateRequest, ApiFundingRateRequest, encode);
 
