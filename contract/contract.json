@@ -11242,7 +11242,7 @@
           "type": "string",
           "kind": "decimal",
           "json_type": "string",
-          "description": "DEPRECATED: use the per-currency `availableToTransfer` of the quote-currency entry in `spotBalances` instead.\nThe notional value available to transfer out of the trading account into the funding account (reported in `settle_currency`).\n`available_balance = total_equity - initial_margin - min(unrealized_pnl, 0)`",
+          "description": "DEPRECATED: use the per-currency `availableToTransfer` of the quote-currency entry in `spotBalances` instead.\nA legacy notional surplus (reported in `settle_currency`): the reported `spot_balances` at index price, converted to `settle_currency`, plus the cross unrealized PnL, less the initial margin and any positive cross unrealized PnL. Isolated balances are not in it.\nIt is neither the amount that can be transferred out nor buying power. The estimated cross-margin headroom for new orders is `max(margin_balance - initial_margin, 0)`.\n`available_balance = total_cross_equity - initial_margin - max(cross_unrealized_pnl, 0)`",
           "example": "123456.78"
         },
         {

@@ -67,7 +67,7 @@ In the contract but not in a release yet. Suggested next version: **0.2.0** (bre
 - Added error code 7932 (`AlgoOrderIDShouldBeSupplied`).
 - Changed the environments section of the contract (review by hand).
 - Changed the transport section of the contract (review by hand).
-- Reworded the descriptions or examples of `AlgoTriggerFilter.WITH_TRIGGER`, `ApiAlgoSubOrderHistoryRequest`, `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`.
+- Reworded the descriptions or examples of `AlgoTriggerFilter.WITH_TRIGGER`, `ApiAlgoSubOrderHistoryRequest`, `ApiSfpTradingScheduleResponse.schedules`, `SfpTradingScheduleGroup.asset_class`, `SubAccount.available_balance`.
 
 ## 0.1.0 (2026-11-04)
 
