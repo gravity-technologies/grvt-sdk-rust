@@ -15078,7 +15078,7 @@
         {
           "name": "UNSUPPORTED_TRIGGER_BY",
           "value": 60,
-          "description": "SFP order only supports trigger_by = index or mid"
+          "description": "The trigger price type is not supported for this instrument"
         },
         {
           "name": "RFQ_NOT_FOUND",

@@ -1241,7 +1241,7 @@ pub enum OrderRejectReason {
     PrivateQuoteRequiresRfq,
     /// a signed slippage bound filled in limit_price is required
     StablePerpRequiresPriceBound,
-    /// SFP order only supports trigger_by = index or mid
+    /// The trigger price type is not supported for this instrument
     UnsupportedTriggerBy,
     /// the order was rejected because the referenced RFQ could not be found
     RfqNotFound,
